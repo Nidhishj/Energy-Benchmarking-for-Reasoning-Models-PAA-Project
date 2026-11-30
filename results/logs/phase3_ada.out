@@ -1,0 +1,178 @@
+GPU work on GPU 1 until 16:00 (251 min); logs in results/logs/phase3_ada_20261129
+[run ] B2b_repro (~10 min, 251 min left) started 11:48
+GPU: NVIDIA RTX 6000 Ada Generation
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 160.61it/s]
+Measuring idle power for 10 s ...
+  idle: 58.9 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/B2b_repro/20261129-114944_B2b_repro_gpu1_8826de02
+off t0 test/algebra/858.json                  L4   585 tok   16.0 s   3498.3 J zeus   3498.3 J  5980.0 mJ/tok OK 
+off t0 test/algebra/246.json                  L4   546 tok   14.5 s   3259.8 J zeus   3259.8 J  5970.3 mJ/tok OK 
+off t0 test/algebra/733.json                  L5   984 tok   25.9 s   6130.8 J zeus   6130.8 J  6230.5 mJ/tok OK 
+on  t0 test/algebra/858.json                  L4  2062 tok   53.8 s  13199.9 J zeus  13199.9 J  6401.5 mJ/tok OK 
+on  t0 test/algebra/246.json                  L4  2818 tok   73.3 s  18665.4 J zeus  18665.4 J  6623.6 mJ/tok OK 
+on  t0 test/algebra/733.json                  L5  6639 tok  172.8 s  45492.6 J zeus  45492.6 J  6852.3 mJ/tok OK 
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/B2b_repro/20261129-114944_B2b_repro_gpu1_8826de02
+| Problem | Mode | Reference mJ/token | New mJ/token | Difference |
+|---|---|---|---|---|
+| test/algebra/246.json | off | 5998.3 | 5970.3 | -0.5% |
+| test/algebra/246.json | on | 6782.9 | 6623.6 | -2.3% |
+| test/algebra/733.json | off | 6378.5 | 6230.5 | -2.3% |
+| test/algebra/733.json | on | 6901.0 | 6852.3 | -0.7% |
+| test/algebra/858.json | off | 6047.3 | 5980.0 | -1.1% |
+| test/algebra/858.json | on | 6574.4 | 6401.5 | -2.6% |
+
+Largest difference 2.6% (limit 5%): PASS
+[run ] A_decode_p3base (~18 min, 244 min left) started 11:55
+GPU: NVIDIA RTX 6000 Ada Generation; trace aime2025/I-11 t0: prompt 507 + 32768 generated tokens
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 160.08it/s]
+Measuring idle power for 30 s ...
+  idle: 56.5 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/A_decode_p3base/20261129-115625_A_decode_p3base_gpu1_43ea41d9
+
+== context 256 (cache 256 tokens) ==
+  attention  N=  4813    415.6 us/call     58.139 mJ/call  (std  4.9%)
+  mlp        N=  5979    334.5 us/call     89.175 mJ/call  (std  3.7%)
+  layer      N=  2996    667.6 us/call    155.359 mJ/call  (std  4.7%)
+  full_step  N=    77  26087.7 us/call   6262.445 mJ/call  (std  4.2%)
+
+== context 1024 (cache 1024 tokens) ==
+  attention  N=  4845    412.8 us/call     63.697 mJ/call  (std  5.6%)
+  mlp        N=  5980    334.5 us/call     88.962 mJ/call  (std  4.5%)
+  layer      N=  3011    664.4 us/call    156.707 mJ/call  (std  4.1%)
+  full_step  N=    78  25846.9 us/call   6292.349 mJ/call  (std  5.1%)
+
+== context 4096 (cache 4096 tokens) ==
+  attention  N=  4867    410.9 us/call     70.629 mJ/call  (std  5.3%)
+  mlp        N=  5978    334.6 us/call     89.377 mJ/call  (std  4.3%)
+  layer      N=  3025    661.3 us/call    163.658 mJ/call  (std  5.3%)
+  full_step  N=    78  25889.1 us/call   6702.837 mJ/call  (std  5.0%)
+
+== context 8192 (cache 8192 tokens) ==
+  attention  N=  4868    410.9 us/call     82.327 mJ/call  (std  5.3%)
+  mlp        N=  5975    334.7 us/call     89.177 mJ/call  (std  2.9%)
+  layer      N=  3030    660.1 us/call    173.101 mJ/call  (std  4.5%)
+  full_step  N=    78  25777.0 us/call   6887.265 mJ/call  (std  5.5%)
+
+== context 16384 (cache 16384 tokens) ==
+  attention  N=  3877    516.0 us/call    110.152 mJ/call  (std  4.7%)
+  mlp        N=  5980    334.5 us/call     89.135 mJ/call  (std  3.8%)
+  layer      N=  2642    757.2 us/call    195.246 mJ/call  (std  4.1%)
+  full_step  N=    69  29083.7 us/call   7762.596 mJ/call  (std  2.7%)
+
+== context 32768 (cache 32768 tokens) ==
+  attention  N=  2323    861.1 us/call    186.284 mJ/call  (std  5.7%)
+  mlp        N=  5980    334.5 us/call     89.342 mJ/call  (std  3.6%)
+  layer      N=  1872   1068.8 us/call    285.182 mJ/call  (std  4.8%)
+  full_step  N=    49  40853.3 us/call  10670.092 mJ/call  (std  4.1%)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/A_decode_p3base/20261129-115625_A_decode_p3base_gpu1_43ea41d9
+[run ] A_decode_inplace (~18 min, 232 min left) started 12:07
+GPU: NVIDIA RTX 6000 Ada Generation; trace aime2025/I-11 t0: prompt 507 + 32768 generated tokens
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 158.65it/s]
+Measuring idle power for 30 s ...
+  idle: 52.9 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/A_decode_inplace/20261129-120754_A_decode_inplace_gpu1_274ce77b
+
+== context 256 (cache 256 tokens) ==
+  attention  N=  3250    615.5 us/call     54.218 mJ/call  (std  5.2%)
+  mlp        N=  5978    334.6 us/call     89.329 mJ/call  (std  5.4%)
+  layer      N=  2964    674.8 us/call    151.525 mJ/call  (std  5.8%)
+  full_step  N=    74  27246.0 us/call   6182.861 mJ/call  (std  5.6%)
+
+== context 1024 (cache 1024 tokens) ==
+  attention  N=  4730    422.9 us/call     60.761 mJ/call  (std  5.5%)
+  mlp        N=  5977    334.6 us/call     89.025 mJ/call  (std  4.2%)
+  layer      N=  2948    678.5 us/call    155.047 mJ/call  (std  4.8%)
+  full_step  N=    76  26354.6 us/call   6199.146 mJ/call  (std  3.9%)
+
+== context 4096 (cache 4096 tokens) ==
+  attention  N=  4673    428.1 us/call     63.557 mJ/call  (std  6.7%)
+  mlp        N=  5977    334.6 us/call     89.399 mJ/call  (std  4.5%)
+  layer      N=  2936    681.3 us/call    158.538 mJ/call  (std  4.7%)
+  full_step  N=    74  27352.3 us/call   6325.016 mJ/call  (std  5.5%)
+
+== context 8192 (cache 8192 tokens) ==
+12:13:16 GPU 1 NOT FREE: other processes [{'pid': 2268128, 'used_MiB': 12}]; stopping this run
+Run gpu_busy: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/A_decode_inplace/20261129-120754_A_decode_inplace_gpu1_274ce77b
+[FAIL] A_decode_inplace (exit 3): see results/logs/phase3_ada_20261129/A_decode_inplace.log
+Step A_decode_inplace failed or the GPU was taken: stopping the whole queue.
+
+== Summary 12:13 ==
+Skipped for time: none
+Failed:           A_decode_inplace
+Logs:             results/logs/phase3_ada_20261129
+Rerun the same command to continue: finished steps are skipped, stopped ones resume.
+GPU work on GPU 1 until 16:00 (196 min); logs in results/logs/phase3_ada_20261129
+[skip] B2b_repro: already complete in results/runs/B2b_repro/20261129-114944_B2b_repro_gpu1_8826de02
+| Problem | Mode | Reference mJ/token | New mJ/token | Difference |
+|---|---|---|---|---|
+| test/algebra/246.json | off | 5998.3 | 5970.3 | -0.5% |
+| test/algebra/246.json | on | 6782.9 | 6623.6 | -2.3% |
+| test/algebra/733.json | off | 6378.5 | 6230.5 | -2.3% |
+| test/algebra/733.json | on | 6901.0 | 6852.3 | -0.7% |
+| test/algebra/858.json | off | 6047.3 | 5980.0 | -1.1% |
+| test/algebra/858.json | on | 6574.4 | 6401.5 | -2.6% |
+
+Largest difference 2.6% (limit 5%): PASS
+[skip] A_decode_p3base: already complete in results/runs/A_decode_p3base/20261129-115625_A_decode_p3base_gpu1_43ea41d9
+[run ] A_decode_inplace: resuming results/runs/A_decode_inplace/20261129-120754_A_decode_inplace_gpu1_274ce77b (status gpu_busy)
+[run ] A_decode_inplace (~18 min, 196 min left) started 12:43
+GPU: NVIDIA RTX 6000 Ada Generation; trace aime2025/I-11 t0: prompt 507 + 32768 generated tokens
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 150.56it/s]
+Measuring idle power for 30 s ...
+  idle: 42.5 W
+Run dir: results/runs/A_decode_inplace/20261129-120754_A_decode_inplace_gpu1_274ce77b
+
+== context 8192 (cache 8192 tokens) ==
+  attention  N=  4670    428.3 us/call     57.223 mJ/call  (std  6.3%)
+  mlp        N=  5980    334.5 us/call     89.177 mJ/call  (std  3.7%)
+  layer      N=  3019    662.6 us/call    151.761 mJ/call  (std  4.7%)
+  full_step  N=    77  26147.2 us/call   6318.119 mJ/call  (std  5.1%)
+
+== context 16384 (cache 16384 tokens) ==
+  attention  N=  4767    419.6 us/call     69.037 mJ/call  (std  6.2%)
+  mlp        N=  5976    334.7 us/call     88.331 mJ/call  (std  4.8%)
+  layer      N=  3007    665.3 us/call    161.702 mJ/call  (std  4.9%)
+  full_step  N=    77  26183.9 us/call   6733.995 mJ/call  (std  3.4%)
+
+== context 32768 (cache 32768 tokens) ==
+  attention  N=  4760    420.2 us/call     93.970 mJ/call  (std  4.5%)
+  mlp        N=  5977    334.6 us/call     88.455 mJ/call  (std  2.9%)
+  layer      N=  2906    688.4 us/call    178.744 mJ/call  (std  4.5%)
+  full_step  N=    75  26873.2 us/call   7117.843 mJ/call  (std  3.9%)
+Run complete: results/runs/A_decode_inplace/20261129-120754_A_decode_inplace_gpu1_274ce77b
+[run ] Live_trace_dyn (~25 min, 190 min left) started 12:49
+GPU: NVIDIA RTX 6000 Ada Generation; trace aime2025/I-11 t0: prompt 507 + 32768 tokens; live decode to 33275, cache dynamic
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 145.12it/s]
+Measuring idle power for 30 s ...
+  idle: 53.0 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Live_trace_dyn/20261129-125025_Live_trace_dyn_gpu1_94061297
+  L=   507:  5.972 J/token,  24.26 ms/token  (   12 s)
+  L=  4603:  6.321 J/token,  23.52 ms/token  (  109 s)
+  L=  8699:  6.370 J/token,  23.65 ms/token  (  206 s)
+  L= 12795:  6.624 J/token,  25.07 ms/token  (  306 s)
+  L= 16891:  7.278 J/token,  26.95 ms/token  (  413 s)
+  L= 20987:  8.035 J/token,  29.81 ms/token  (  530 s)
+  L= 25083:  8.684 J/token,  32.14 ms/token  (  659 s)
+  L= 29179:  9.158 J/token,  34.28 ms/token  (  795 s)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Live_trace_dyn/20261129-125025_Live_trace_dyn_gpu1_94061297
+[run ] Live_trace_inplace (~22 min, 174 min left) started 13:05
+GPU: NVIDIA RTX 6000 Ada Generation; trace aime2025/I-11 t0: prompt 507 + 32768 tokens; live decode to 33275, cache inplace
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 173.39it/s]
+Measuring idle power for 30 s ...
+  idle: 54.5 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Live_trace_inplace/20261129-130627_Live_trace_inplace_gpu1_5f38d3a7
+  L=   507:  5.830 J/token,  23.39 ms/token  (   12 s)
+  L=  4603:  6.345 J/token,  23.52 ms/token  (  108 s)
+  L=  8699:  6.345 J/token,  23.29 ms/token  (  204 s)
+  L= 12795:  6.262 J/token,  23.43 ms/token  (  300 s)
+  L= 16891:  6.334 J/token,  23.49 ms/token  (  396 s)
+  L= 20987:  6.510 J/token,  24.18 ms/token  (  494 s)
+  L= 25083:  6.647 J/token,  24.86 ms/token  (  595 s)
+  L= 29179:  6.835 J/token,  25.54 ms/token  (  698 s)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Live_trace_inplace/20261129-130627_Live_trace_inplace_gpu1_5f38d3a7
+
+== Summary 13:19 ==
+Skipped for time: none
+Failed:           none
+Logs:             results/logs/phase3_ada_20261129
+Rerun the same command to continue: finished steps are skipped, stopped ones resume.

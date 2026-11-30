@@ -1,0 +1,262 @@
+Nemotron queue on GPU 1 until 18:00 (372 min); logs in results/logs/mamba/nemotron_ada_20261130
+[run ] Nemotron_decode_statecheck (~12 min, 372 min left) started 11:47
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 118.82it/s]
+GPU: NVIDIA RTX 6000 Ada Generation; context text {'prompt_len': 508, 'text_from': ['aime2025/I-11 t0'], 'n_tokens': 33313}; contexts [1024, 16384]
+Measuring idle power for 30 s ...
+  idle: 45.7 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_statecheck/20261130-114739_Nemotron_decode_statecheck_gpu1_d2f80166
+
+== context 1024 (cache 1024 tokens, state restore) ==
+  m_block@0          N=   2348     851.9 us/call     142.222 mJ/call  (std  5.9%)
+  m_mixer@0          N=   2768     722.7 us/call     132.884 mJ/call  (std  4.2%)
+  m_conv@0           N=  54420      36.8 us/call       2.728 mJ/call  (std  7.4%)
+  m_ssm@0            N=  20368      98.2 us/call       7.373 mJ/call  (std  5.8%)
+  m_copy_conv@0      N= 359172       5.6 us/call       0.354 mJ/call  (std  4.8%)
+  m_copy_ssm@0       N= 396537       5.0 us/call       0.670 mJ/call  (std  7.8%)
+  m_copy_states@0    N= 201598       9.9 us/call       1.145 mJ/call  (std  6.0%)
+
+== context 16384 (cache 16384 tokens, state restore) ==
+  m_block@0          N=   2331     858.1 us/call     145.932 mJ/call  (std  5.5%)
+  m_mixer@0          N=   2773     721.3 us/call     136.213 mJ/call  (std  5.3%)
+  m_conv@0           N=  54440      36.7 us/call       2.697 mJ/call  (std 10.4%)
+  m_ssm@0            N=  20139      99.3 us/call       7.421 mJ/call  (std  5.4%)
+  m_copy_conv@0      N= 404146       4.9 us/call       0.341 mJ/call  (std  5.5%)
+  m_copy_ssm@0       N= 399482       5.0 us/call       0.699 mJ/call  (std  6.3%)
+  m_copy_states@0    N= 202473       9.9 us/call       1.158 mJ/call  (std  7.4%)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_statecheck/20261130-114739_Nemotron_decode_statecheck_gpu1_d2f80166
+[run ] Nemotron_decode (~80 min, 366 min left) started 11:53
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 138.01it/s]
+GPU: NVIDIA RTX 6000 Ada Generation; context text {'prompt_len': 508, 'text_from': ['aime2025/I-11 t0'], 'n_tokens': 33313}; contexts [256, 1024, 4096, 8192, 16384, 32768]
+Measuring idle power for 30 s ...
+  idle: 50.4 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode/20261130-115416_Nemotron_decode_gpu1_e260c4ed
+
+== context 256 (cache 256 tokens, state evolve) ==
+  m_block@0          N=   2437     820.7 us/call     132.501 mJ/call  (std  3.3%)
+  m_norm@0           N=  30748      65.0 us/call       4.618 mJ/call  (std  9.6%)
+  m_mixer@0          N=   2802     714.0 us/call     133.818 mJ/call  (std  5.4%)
+  m_in_proj@0        N=   9117     219.4 us/call      58.733 mJ/call  (std  3.6%)
+  m_conv@0           N=  73340      27.3 us/call       2.013 mJ/call  (std  9.8%)
+  m_ssm@0            N=  22809      87.7 us/call       6.485 mJ/call  (std  6.7%)
+  m_gnorm@0          N=  26757      74.7 us/call       5.016 mJ/call  (std  7.6%)
+  m_out_proj@0       N=  19666     101.7 us/call      26.789 mJ/call  (std  3.7%)
+  f_block@1          N=   6045     330.9 us/call      87.506 mJ/call  (std  4.3%)
+  f_norm@1           N=  31085      64.3 us/call       4.867 mJ/call  (std  8.6%)
+  f_mixer@1          N=   6407     312.2 us/call      82.477 mJ/call  (std  4.1%)
+  f_up@1             N=  13058     153.2 us/call      41.292 mJ/call  (std  2.0%)
+  f_act@1            N= 134712      14.8 us/call       1.091 mJ/call  (std  9.3%)
+  f_down@1           N=  12858     155.6 us/call      41.114 mJ/call  (std  5.5%)
+  a_block@14         N=   5494     364.1 us/call      62.551 mJ/call  (std  6.1%)
+  a_norm@14          N=  30087      66.5 us/call       4.715 mJ/call  (std 10.2%)
+  a_mixer@14         N=  11934     167.6 us/call      43.565 mJ/call  (std  4.9%)
+  a_q@14             N=  38233      52.3 us/call      13.862 mJ/call  (std  4.3%)
+  a_k@14             N= 139193      14.4 us/call       2.583 mJ/call  (std  5.1%)
+  a_v@14             N= 136816      14.6 us/call       2.533 mJ/call  (std  6.6%)
+  a_o@14             N=  39301      50.9 us/call      13.420 mJ/call  (std  3.2%)
+  a_sdpa@14          N=  96960      20.6 us/call       2.861 mJ/call  (std  5.3%)
+  embed              N= 153548      13.0 us/call       0.919 mJ/call  (std  8.0%)
+  final_norm         N=  29607      67.6 us/call       4.581 mJ/call  (std  4.3%)
+  lm_head            N=   1597    1253.1 us/call     333.574 mJ/call  (std  4.0%)
+  full_step          N=     60   33604.0 us/call    6939.290 mJ/call  (std  4.4%)
+
+== context 1024 (cache 1024 tokens, state evolve) ==
+  m_block@0          N=   2438     820.4 us/call     144.962 mJ/call  (std  4.8%)
+  m_norm@0           N=  30037      66.6 us/call       4.913 mJ/call  (std 10.5%)
+  m_mixer@0          N=   2792     716.4 us/call     131.628 mJ/call  (std  6.1%)
+  m_in_proj@0        N=   9116     219.4 us/call      58.230 mJ/call  (std  3.3%)
+  m_conv@0           N=  74957      26.7 us/call       2.043 mJ/call  (std  7.4%)
+  m_ssm@0            N=  22757      87.9 us/call       6.432 mJ/call  (std  6.4%)
+  m_gnorm@0          N=  25251      79.2 us/call       5.879 mJ/call  (std 11.4%)
+  m_out_proj@0       N=  19662     101.7 us/call      26.719 mJ/call  (std  5.1%)
+  f_block@1          N=   6044     330.9 us/call      87.560 mJ/call  (std  3.8%)
+  f_norm@1           N=  22766      87.9 us/call       5.449 mJ/call  (std 14.5%)
+  f_mixer@1          N=   6400     312.5 us/call      82.444 mJ/call  (std  3.6%)
+  f_up@1             N=  13047     153.3 us/call      40.794 mJ/call  (std  3.7%)
+  f_act@1            N= 144582      13.8 us/call       1.033 mJ/call  (std  8.6%)
+  f_down@1           N=  12853     155.6 us/call      41.200 mJ/call  (std  3.4%)
+  a_block@14         N=   5663     353.2 us/call      70.875 mJ/call  (std  4.4%)
+  a_norm@14          N=  30702      65.1 us/call       4.758 mJ/call  (std  7.5%)
+  a_mixer@14         N=  10763     185.8 us/call      47.122 mJ/call  (std  4.2%)
+  a_q@14             N=  38190      52.4 us/call      13.970 mJ/call  (std  4.0%)
+  a_k@14             N= 135461      14.8 us/call       2.471 mJ/call  (std  5.7%)
+  a_v@14             N= 138760      14.4 us/call       2.503 mJ/call  (std  4.7%)
+  a_o@14             N=  39185      51.0 us/call      13.553 mJ/call  (std  4.2%)
+  a_sdpa@14          N=  98923      20.2 us/call       4.401 mJ/call  (std  3.8%)
+  embed              N= 149346      13.4 us/call       0.977 mJ/call  (std  7.8%)
+  final_norm         N=  29597      67.6 us/call       4.689 mJ/call  (std  5.7%)
+  lm_head            N=   1596    1253.2 us/call     338.975 mJ/call  (std  4.2%)
+  full_step          N=     61   33063.6 us/call    6947.670 mJ/call  (std  4.6%)
+
+== context 4096 (cache 4096 tokens, state evolve) ==
+  m_block@0          N=   2483     805.5 us/call     143.363 mJ/call  (std  6.9%)
+  m_norm@0           N=  30716      65.1 us/call       4.765 mJ/call  (std  7.2%)
+  m_mixer@0          N=   2829     707.2 us/call     131.550 mJ/call  (std  5.8%)
+  m_in_proj@0        N=   9118     219.4 us/call      58.133 mJ/call  (std  4.0%)
+  m_conv@0           N=  74942      26.7 us/call       1.905 mJ/call  (std 10.1%)
+  m_ssm@0            N=  22824      87.6 us/call       6.340 mJ/call  (std  6.6%)
+  m_gnorm@0          N=  25686      77.9 us/call       5.011 mJ/call  (std  6.4%)
+  m_out_proj@0       N=  19681     101.6 us/call      26.850 mJ/call  (std  3.1%)
+  f_block@1          N=   6043     331.0 us/call      87.622 mJ/call  (std  3.2%)
+  f_norm@1           N=  30180      66.3 us/call       4.877 mJ/call  (std 13.3%)
+  f_mixer@1          N=   6408     312.2 us/call      83.176 mJ/call  (std  3.9%)
+  f_up@1             N=  13053     153.2 us/call      40.885 mJ/call  (std  4.8%)
+  f_act@1            N= 143460      13.9 us/call       1.021 mJ/call  (std 15.4%)
+  f_down@1           N=  12852     155.6 us/call      41.472 mJ/call  (std  3.4%)
+  a_block@14         N=   5505     363.3 us/call      91.455 mJ/call  (std  6.1%)
+  a_norm@14          N=  30724      65.1 us/call       4.900 mJ/call  (std  6.8%)
+  a_mixer@14         N=   6694     298.8 us/call      84.675 mJ/call  (std  4.9%)
+  a_q@14             N=  37623      53.2 us/call      14.054 mJ/call  (std  3.7%)
+  a_k@14             N= 132582      15.1 us/call       2.573 mJ/call  (std  4.7%)
+  a_v@14             N= 133087      15.0 us/call       2.592 mJ/call  (std  5.8%)
+  a_o@14             N=  38402      52.1 us/call      13.791 mJ/call  (std  4.1%)
+  a_sdpa@14          N=  60201      33.2 us/call       9.463 mJ/call  (std  5.6%)
+  embed              N= 149866      13.3 us/call       0.968 mJ/call  (std 16.0%)
+  final_norm         N=  29708      67.3 us/call       4.679 mJ/call  (std  7.0%)
+  lm_head            N=   1597    1252.8 us/call     337.610 mJ/call  (std  2.9%)
+  full_step          N=     61   33270.8 us/call    7104.548 mJ/call  (std  5.5%)
+
+== context 8192 (cache 8192 tokens, state evolve) ==
+  m_block@0          N=   2442     819.3 us/call     143.664 mJ/call  (std  4.6%)
+  m_norm@0           N=  30172      66.3 us/call       4.752 mJ/call  (std  6.4%)
+  m_mixer@0          N=   2825     708.1 us/call     131.085 mJ/call  (std  5.5%)
+  m_in_proj@0        N=   9120     219.3 us/call      58.317 mJ/call  (std  4.9%)
+  m_conv@0           N=  74355      26.9 us/call       1.970 mJ/call  (std 10.9%)
+  m_ssm@0            N=  22834      87.6 us/call       6.680 mJ/call  (std  5.9%)
+  m_gnorm@0          N=  26370      75.8 us/call       4.907 mJ/call  (std  5.8%)
+  m_out_proj@0       N=  19696     101.5 us/call      27.082 mJ/call  (std  3.7%)
+  f_block@1          N=   6045     330.9 us/call      87.139 mJ/call  (std  4.5%)
+  f_norm@1           N=  30803      64.9 us/call       4.929 mJ/call  (std 13.4%)
+  f_mixer@1          N=   6407     312.2 us/call      83.247 mJ/call  (std  3.5%)
+  f_up@1             N=  13070     153.0 us/call      40.590 mJ/call  (std  4.6%)
+  f_act@1            N= 145365      13.8 us/call       1.078 mJ/call  (std 10.0%)
+  f_down@1           N=  12850     155.6 us/call      41.326 mJ/call  (std  3.7%)
+  a_block@14         N=   3002     666.4 us/call     179.044 mJ/call  (std  3.9%)
+  a_norm@14          N=  30782      65.0 us/call       5.150 mJ/call  (std 12.8%)
+  a_mixer@14         N=   3265     612.7 us/call     167.577 mJ/call  (std  5.0%)
+  a_q@14             N=  37375      53.5 us/call      14.129 mJ/call  (std  4.4%)
+  a_k@14             N= 139216      14.4 us/call       2.572 mJ/call  (std  6.4%)
+  a_v@14             N= 135216      14.8 us/call       2.521 mJ/call  (std  6.6%)
+  a_o@14             N=  38443      52.0 us/call      13.888 mJ/call  (std  3.5%)
+  a_sdpa@14          N=  10626     188.2 us/call      50.870 mJ/call  (std  3.2%)
+  embed              N= 153341      13.0 us/call       1.015 mJ/call  (std  9.3%)
+  final_norm         N=  28295      70.7 us/call       4.567 mJ/call  (std  5.2%)
+  lm_head            N=   1597    1252.8 us/call     332.652 mJ/call  (std  3.4%)
+  full_step          N=     59   34314.8 us/call    7525.615 mJ/call  (std  5.7%)
+
+== context 16384 (cache 16384 tokens, state evolve) ==
+  m_block@0          N=   2385     838.8 us/call     143.686 mJ/call  (std  5.6%)
+  m_norm@0           N=  30348      65.9 us/call       4.605 mJ/call  (std  9.6%)
+  m_mixer@0          N=   2807     712.7 us/call     131.533 mJ/call  (std  4.5%)
+  m_in_proj@0        N=   9117     219.4 us/call      58.270 mJ/call  (std  4.4%)
+  m_conv@0           N=  73756      27.1 us/call       1.961 mJ/call  (std 14.9%)
+  m_ssm@0            N=  22779      87.8 us/call       6.417 mJ/call  (std  6.4%)
+  m_gnorm@0          N=  26465      75.6 us/call       5.090 mJ/call  (std  5.1%)
+  m_out_proj@0       N=  19678     101.6 us/call      26.781 mJ/call  (std  2.6%)
+  f_block@1          N=   6041     331.1 us/call      87.143 mJ/call  (std  4.3%)
+  f_norm@1           N=  29953      66.8 us/call       4.979 mJ/call  (std  9.6%)
+  f_mixer@1          N=   6407     312.2 us/call      83.171 mJ/call  (std  3.1%)
+  f_up@1             N=  13061     153.1 us/call      40.554 mJ/call  (std  4.8%)
+  f_act@1            N= 144188      13.9 us/call       1.062 mJ/call  (std 12.4%)
+  f_down@1           N=  12855     155.6 us/call      41.143 mJ/call  (std  5.0%)
+  a_block@14         N=   1624    1231.8 us/call     331.584 mJ/call  (std  2.3%)
+  a_norm@14          N=  30340      65.9 us/call       4.968 mJ/call  (std 11.6%)
+  a_mixer@14         N=   1705    1173.5 us/call     316.384 mJ/call  (std  3.1%)
+  a_q@14             N=  37490      53.3 us/call      14.071 mJ/call  (std  5.5%)
+  a_k@14             N= 136701      14.6 us/call       2.598 mJ/call  (std  4.3%)
+  a_v@14             N= 136660      14.6 us/call       2.547 mJ/call  (std  5.0%)
+  a_o@14             N=  38456      52.0 us/call      13.716 mJ/call  (std  4.2%)
+  a_sdpa@14          N=   5441     367.6 us/call      98.040 mJ/call  (std  3.3%)
+  embed              N= 153529      13.0 us/call       1.000 mJ/call  (std 11.7%)
+  final_norm         N=  29319      68.2 us/call       4.694 mJ/call  (std  9.3%)
+  lm_head            N=   1597    1253.1 us/call     331.963 mJ/call  (std  3.9%)
+  full_step          N=     55   36578.7 us/call    8423.976 mJ/call  (std  4.3%)
+
+== context 32768 (cache 32768 tokens, state evolve) ==
+  m_block@0          N=   2450     816.4 us/call     146.758 mJ/call  (std  5.8%)
+  m_norm@0           N=  30473      65.6 us/call       4.947 mJ/call  (std 11.3%)
+  m_mixer@0          N=   2822     708.9 us/call     130.989 mJ/call  (std  5.1%)
+  m_in_proj@0        N=   9118     219.4 us/call      58.297 mJ/call  (std  3.4%)
+  m_conv@0           N=  73167      27.3 us/call       2.007 mJ/call  (std  7.3%)
+  m_ssm@0            N=  22866      87.5 us/call       6.722 mJ/call  (std  4.0%)
+  m_gnorm@0          N=  26607      75.2 us/call       4.973 mJ/call  (std  5.3%)
+  m_out_proj@0       N=  19677     101.6 us/call      26.899 mJ/call  (std  4.4%)
+  f_block@1          N=   6044     330.9 us/call      87.981 mJ/call  (std  2.6%)
+  f_norm@1           N=  30590      65.4 us/call       4.934 mJ/call  (std 12.5%)
+  f_mixer@1          N=   6404     312.3 us/call      82.584 mJ/call  (std  4.6%)
+  f_up@1             N=  13059     153.2 us/call      40.908 mJ/call  (std  4.5%)
+  f_act@1            N= 142702      14.0 us/call       1.088 mJ/call  (std  7.5%)
+  f_down@1           N=  12849     155.7 us/call      41.119 mJ/call  (std  4.0%)
+  a_block@14         N=    895    2236.3 us/call     617.328 mJ/call  (std  4.8%)
+  a_norm@14          N=  30665      65.2 us/call       5.073 mJ/call  (std  8.9%)
+  a_mixer@14         N=    922    2170.9 us/call     600.908 mJ/call  (std  3.6%)
+  a_q@14             N=  37516      53.3 us/call      13.823 mJ/call  (std  4.6%)
+  a_k@14             N= 135840      14.7 us/call       2.669 mJ/call  (std  5.6%)
+  a_v@14             N= 135378      14.8 us/call       2.542 mJ/call  (std  5.4%)
+  a_o@14             N=  38485      52.0 us/call      13.745 mJ/call  (std  3.6%)
+  a_sdpa@14          N=   2757     725.4 us/call     192.893 mJ/call  (std  3.3%)
+  embed              N= 151620      13.2 us/call       1.016 mJ/call  (std  6.5%)
+  final_norm         N=  28772      69.5 us/call       4.714 mJ/call  (std  5.4%)
+  lm_head            N=   1597    1252.9 us/call     330.252 mJ/call  (std  3.4%)
+  full_step          N=     50   40779.2 us/call    9732.974 mJ/call  (std  4.8%)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode/20261130-115416_Nemotron_decode_gpu1_e260c4ed
+[run ] Nemotron_decode_layercheck (~22 min, 299 min left) started 13:00
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 139.55it/s]
+GPU: NVIDIA RTX 6000 Ada Generation; context text {'prompt_len': 508, 'text_from': ['aime2025/I-11 t0'], 'n_tokens': 33313}; contexts [1024, 16384]
+Measuring idle power for 30 s ...
+  idle: 53.4 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_layercheck/20261130-130131_Nemotron_decode_layercheck_gpu1_7f1434e0
+
+== context 1024 (cache 1024 tokens, state evolve) ==
+  m_block@27         N=   2467     810.8 us/call     134.608 mJ/call  (std  7.2%)
+  m_norm@27          N=  31233      64.0 us/call       4.839 mJ/call  (std  9.8%)
+  m_mixer@27         N=   2797     715.1 us/call     126.361 mJ/call  (std  3.9%)
+  m_in_proj@27       N=   9113     219.5 us/call      58.427 mJ/call  (std  4.2%)
+  m_conv@27          N=  75274      26.6 us/call       1.984 mJ/call  (std 13.7%)
+  m_ssm@27           N=  22838      87.6 us/call       6.512 mJ/call  (std  6.3%)
+  m_gnorm@27         N=  26461      75.6 us/call       5.033 mJ/call  (std  5.0%)
+  m_out_proj@27      N=  19660     101.7 us/call      26.982 mJ/call  (std  3.3%)
+  f_block@28         N=   6041     331.1 us/call      87.146 mJ/call  (std  3.9%)
+  f_norm@28          N=  30542      65.5 us/call       4.832 mJ/call  (std  9.2%)
+  f_mixer@28         N=   6405     312.3 us/call      82.324 mJ/call  (std  4.3%)
+  f_up@28            N=  13058     153.2 us/call      40.486 mJ/call  (std  2.7%)
+  f_act@28           N= 146016      13.7 us/call       1.028 mJ/call  (std  9.0%)
+  f_down@28          N=  12853     155.6 us/call      41.384 mJ/call  (std  2.1%)
+  a_block@39         N=   5602     357.0 us/call      70.071 mJ/call  (std  5.7%)
+  a_norm@39          N=  31165      64.2 us/call       4.696 mJ/call  (std 10.6%)
+  a_mixer@39         N=  10752     186.0 us/call      47.717 mJ/call  (std  6.7%)
+  a_q@39             N=  37941      52.7 us/call      13.961 mJ/call  (std  4.7%)
+  a_k@39             N= 135403      14.8 us/call       2.599 mJ/call  (std  5.2%)
+  a_v@39             N= 135836      14.7 us/call       2.499 mJ/call  (std  7.5%)
+  a_o@39             N=  38473      52.0 us/call      13.947 mJ/call  (std  2.9%)
+  a_sdpa@39          N=  97912      20.4 us/call       4.500 mJ/call  (std  2.7%)
+
+== context 16384 (cache 16384 tokens, state evolve) ==
+  m_block@27         N=   2450     816.6 us/call     143.309 mJ/call  (std  5.5%)
+  m_norm@27          N=  31362      63.8 us/call       4.746 mJ/call  (std 11.8%)
+  m_mixer@27         N=   2802     713.8 us/call     127.710 mJ/call  (std  6.0%)
+  m_in_proj@27       N=   9115     219.4 us/call      57.959 mJ/call  (std  3.0%)
+  m_conv@27          N=  74531      26.8 us/call       2.064 mJ/call  (std 10.3%)
+  m_ssm@27           N=  22043      90.7 us/call       6.307 mJ/call  (std  6.0%)
+  m_gnorm@27         N=  26644      75.1 us/call       4.961 mJ/call  (std  5.4%)
+  m_out_proj@27      N=  19665     101.7 us/call      26.812 mJ/call  (std  3.9%)
+  f_block@28         N=   6037     331.3 us/call      88.140 mJ/call  (std  3.9%)
+  f_norm@28          N=  30704      65.1 us/call       4.701 mJ/call  (std  7.6%)
+  f_mixer@28         N=   6404     312.3 us/call      82.370 mJ/call  (std  3.4%)
+  f_up@28            N=  13058     153.2 us/call      40.441 mJ/call  (std  3.9%)
+  f_act@28           N= 142587      14.0 us/call       1.040 mJ/call  (std 11.0%)
+  f_down@28          N=  12868     155.4 us/call      41.381 mJ/call  (std  4.8%)
+  a_block@39         N=   1623    1232.9 us/call     330.643 mJ/call  (std  3.8%)
+  a_norm@39          N=  31447      63.6 us/call       4.927 mJ/call  (std  7.4%)
+  a_mixer@39         N=   1700    1176.5 us/call     321.589 mJ/call  (std  4.3%)
+  a_q@39             N=  36954      54.1 us/call      13.939 mJ/call  (std  4.5%)
+  a_k@39             N= 132993      15.0 us/call       2.669 mJ/call  (std  5.5%)
+  a_v@39             N= 130690      15.3 us/call       2.530 mJ/call  (std  6.6%)
+  a_o@39             N=  38441      52.0 us/call      13.891 mJ/call  (std  3.5%)
+  a_sdpa@39          N=   5439     367.7 us/call      97.581 mJ/call  (std  2.9%)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_layercheck/20261130-130131_Nemotron_decode_layercheck_gpu1_7f1434e0
+
+== Summary 13:20 ==
+Skipped for time: none
+Failed:           none
+Logs:             results/logs/mamba/nemotron_ada_20261130
+Rerun the same command to continue: finished steps are skipped, stopped ones resume.
