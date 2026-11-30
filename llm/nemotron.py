@@ -17,6 +17,8 @@ that code with transformers 4.57 are fixed here instead:
    (only the uncached full recompute is right). `patch_attention_blocks` passes it.
 4. The Mamba mixer treats ANY forward with cache_position[0] > 0 as a one-token decode step, so a prompt cannot be
    prefilled in chunks. `prefill` runs the whole prompt in one pass (fits 32k+ tokens on a 48 GB card).
+Optional attention variants (Phase 3 ablation): `make_cache(kv="inplace")` (KV written in place, no torch.cat) and
+`load_model(attn="gqa")` (SDPA on the 8 KV heads, no repeat_kv). Defaults are NVIDIA's code paths.
 Checked in results/logs/mamba/check_20261130.log: cached decode reproduces the uncached forward.
 
 Layer pattern (config `hybrid_override_pattern`): 56 blocks = 27 Mamba-2 mixers (M), 4 attention layers (*),
@@ -39,14 +41,41 @@ def remote_module(model):
     return sys.modules[type(model).__module__]
 
 
-def make_cache(model, batch_size: int = 1):
+def make_cache(model, batch_size: int = 1, kv: str = "cat", max_len: int | None = None):
+    """kv="cat": NVIDIA's attention KV cache, grown by torch.cat every step (reads and rewrites the whole cache).
+    kv="inplace": per attention layer one pre-allocated [batch, kv_heads, max_len, head_dim] buffer; a step copies only
+    the new token into the next slot and the cache entry is a view of the filled part. The filled length is the view's
+    length, so pointing key_cache[i] back at a shorter view cuts the cache back (no counter to keep in sync)."""
     base = remote_module(model).HybridMambaAttentionDynamicCache
+    if kv not in ("cat", "inplace"):
+        raise ValueError(kv)
+    if kv == "inplace" and not max_len:
+        raise ValueError("kv='inplace' needs max_len")
 
     class FixedHybridCache(base):
         def __init__(self, config, batch_size, dtype, device):
             super().__init__(config, batch_size, dtype=dtype, device=device)
             self.conv_kernel_size = config.conv_kernel
             self.attention_layers = [i for i, c in enumerate(config.hybrid_override_pattern) if c == "*"]
+            self.kv_mode, self.max_len, self.kbuf, self.vbuf = kv, max_len, {}, {}
+
+        def update(self, key_states, value_states, layer_idx, cache_kwargs=None):
+            if self.kv_mode == "cat":
+                return super().update(key_states, value_states, layer_idx, cache_kwargs)
+            if layer_idx not in self.kbuf:
+                b, h, _, d = key_states.shape
+                self.kbuf[layer_idx] = key_states.new_empty(b, h, self.max_len, d)
+                self.vbuf[layer_idx] = value_states.new_empty(b, h, self.max_len, d)
+            k = self.key_cache[layer_idx]
+            n = k.shape[-2] if k.dim() == 4 else 0
+            m = key_states.shape[-2]
+            if n + m > self.max_len:
+                raise RuntimeError(f"in-place KV cache full: {n} + {m} > {self.max_len}")
+            self.kbuf[layer_idx][:, :, n:n + m].copy_(key_states)
+            self.vbuf[layer_idx][:, :, n:n + m].copy_(value_states)
+            self.key_cache[layer_idx] = self.kbuf[layer_idx][:, :, :n + m]
+            self.value_cache[layer_idx] = self.vbuf[layer_idx][:, :, :n + m]
+            return self.key_cache[layer_idx], self.value_cache[layer_idx]
 
         def get_seq_length(self, layer_idx=None):
             # NVIDIA's version reads the first non-Mamba block, an MLP with no KV (an empty (1, 0) tensor: length 1)
@@ -100,6 +129,32 @@ def patch_attention_blocks(model):
             blk.forward = types.MethodType(forward, blk)
 
 
+def patch_attention_gqa(model):
+    """NVIDIA's `NemotronHAttention.forward` expands K/V from 8 to 40 heads (`repeat_kv`: a 5x copy of the whole cache
+    every step) before SDPA. Here SDPA reads the 8 KV heads directly (`enable_gqa=True`), as transformers' own SDPA
+    path does for Qwen3. Same maths; projections and cache update unchanged. No mask: one causal pass for the prefill
+    (is_causal), and a decode step attends to every cached token (same as `patch_attention_blocks`)."""
+    import types
+
+    def forward(self, hidden_states, attention_mask=None, position_ids=None, past_key_value=None,
+                output_attentions=False, use_cache=False, cache_position=None):
+        bsz, q_len, _ = hidden_states.size()
+        q = self.q_proj(hidden_states).view(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)
+        k = self.k_proj(hidden_states).view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+        v = self.v_proj(hidden_states).view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+        if past_key_value is not None:
+            k, v = past_key_value.update(k, v, self.layer_idx)
+        if attention_mask is not None:
+            raise ValueError("patch_attention_gqa: attention masks are not supported (batch 1, no padding)")
+        out = torch.nn.functional.scaled_dot_product_attention(q, k, v, is_causal=q_len > 1, enable_gqa=True)
+        out = out.transpose(1, 2).contiguous().view(bsz, q_len, self.num_heads * self.head_dim)
+        return self.o_proj(out), None, past_key_value
+
+    for blk in model.backbone.layers:
+        if blk.block_type == "attention":
+            blk.mixer.forward = types.MethodType(forward, blk.mixer)
+
+
 def patch_generate(model):
     """Make generate() hand its cache to forward(cache_params=...). generate() must be given
     `past_key_values=make_cache(model)`: the cache it would build itself is NVIDIA's unfixed class."""
@@ -137,11 +192,16 @@ def decode_step(model, cache, token: torch.Tensor, position: int):
                  cache_position=torch.tensor([position], device=token.device), logits_to_keep=1)
 
 
-def load_model(path: str, dtype: str = "bf16", device: str = "cuda"):
+def load_model(path: str, dtype: str = "bf16", device: str = "cuda", attn: str = "repeat"):
+    """attn="repeat": NVIDIA's attention (repeat_kv, then SDPA); attn="gqa": `patch_attention_gqa`."""
     tok = AutoTokenizer.from_pretrained(path)
     model = AutoModelForCausalLM.from_pretrained(path, dtype=DTYPES[dtype], trust_remote_code=True)
     model = model.to(device).eval()
     patch_attention_blocks(model)
+    if attn == "gqa":
+        patch_attention_gqa(model)
+    elif attn != "repeat":
+        raise ValueError(attn)
     patch_generate(model)
     if not remote_module(model).is_fast_path_available:
         raise RuntimeError("mamba-ssm / causal-conv1d kernels not found: the Mamba layers would use the slow torch path")

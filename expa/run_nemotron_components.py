@@ -69,6 +69,10 @@ def parse_args():
     p.add_argument("--mlp-layers", type=int, nargs="+", default=[1])
     p.add_argument("--attn-layers", type=int, nargs="+", default=[14])
     p.add_argument("--state", choices=["evolve", "restore"], default="evolve")
+    p.add_argument("--kv", choices=["cat", "inplace"], default="cat",
+                   help="attention KV cache: NVIDIA's torch.cat (default) or written in place")
+    p.add_argument("--attn", choices=["repeat", "gqa"], default="repeat",
+                   help="attention: NVIDIA's repeat_kv + SDPA (default) or SDPA enable_gqa on the 8 KV heads")
     p.add_argument("--T", type=int, default=10)
     p.add_argument("--target-s", type=float, default=2.0)
     p.add_argument("--pause-s", type=float, default=0.5)
@@ -104,6 +108,20 @@ def context_ids(tok, src: Path, problem: str, trial: int, need: int) -> tuple[li
     return ids, {"prompt_len": len(prompt), "text_from": used, "n_tokens": len(ids)}
 
 
+class FrozenInplaceKV:
+    """In-place counterpart of FrozenKV: K/V for L tokens in a buffer; one call writes the new token into slot L (the
+    same slot every replay) and returns views of L + 1 tokens, i.e. exactly the real in-place decode step."""
+
+    def __init__(self, kbuf, vbuf, L):
+        self.kbuf, self.vbuf, self.L = kbuf, vbuf, L
+
+    def update(self, k, v, layer_idx, cache_kwargs=None):
+        L = self.L
+        self.kbuf[:, :, L:L + 1].copy_(k)
+        self.vbuf[:, :, L:L + 1].copy_(v)
+        return self.kbuf[:, :, :L + 1], self.vbuf[:, :, :L + 1]
+
+
 class FrozenKV:
     """In place of the cache inside one attention call: cat(cached K/V, new K/V), nothing stored."""
 
@@ -115,10 +133,10 @@ class FrozenKV:
 
 
 @torch.inference_mode()
-def capture(model, ids: list[int], L: int, layers: dict, device: str):
+def capture(model, ids: list[int], L: int, layers: dict, device: str, kv: str = "cat"):
     """Cache for ids[:L] (one-pass prefill), then one real decode step of ids[L] with hooks and function wrappers."""
     mod = nemotron.remote_module(model)
-    cache = nemotron.make_cache(model)
+    cache = nemotron.make_cache(model, kv=kv, max_len=L + 8)
     nemotron.prefill(model, cache, torch.tensor([ids[:L]], device=device))
     assert cache.get_seq_length() == L
     kv0 = {i: (cache.key_cache[i], cache.value_cache[i]) for i in cache.attention_layers}
@@ -236,7 +254,8 @@ def make_fns(model, cache, got, step_in, kv0, snap, layers: dict, state: str) ->
             fns[f"{name}@{i}"] = lambda a=got[f"{name}@{i}"], m=m: m(*a[0], **a[1])
     for i in layers["attn"]:
         blk, mx = B[i], B[i].mixer
-        frozen = FrozenKV(*kv0[i])
+        frozen = FrozenInplaceKV(cache.kbuf[i], cache.vbuf[i], kv0[i][0].shape[-2]) if cache.kv_mode == "inplace" \
+            else FrozenKV(*kv0[i])
         bargs, bkw = got[f"a_block@{i}"]
         margs, mkw = got[f"a_mixer@{i}"]
         fns[f"a_block@{i}"] = lambda b=blk, x=bargs, kw={**bkw, "cache_params": frozen}: b(*x, **kw)
@@ -297,7 +316,7 @@ def main():
         sys.exit(f"GPU in use by other processes {others}; pick a free GPU or --allow-busy")
     meter.strict = not a.allow_busy
 
-    tok, model = nemotron.load_model(a.model, a.dtype, a.device)
+    tok, model = nemotron.load_model(a.model, a.dtype, a.device, attn=a.attn)
     kinds = nemotron.layer_kinds(model)
     layers = {"mamba": a.mamba_layers, "mlp": a.mlp_layers, "attn": a.attn_layers}
     for kind, want in [("mamba", "mamba"), ("mlp", "mlp"), ("attn", "attention")]:
@@ -314,7 +333,7 @@ def main():
     todo_names = targets(a.components, layers, a.state)
     config = {"source_run": json.loads((Path(a.source) / "run.json").read_text())["run_id"], "problem_id": a.problem,
               "trace_trial": a.trial, "context_text": ctx, "contexts": contexts, "components": todo_names,
-              "layers": layers, "state": a.state, "T": a.T, "target_s": a.target_s, "pause_s": a.pause_s,
+              "layers": layers, "state": a.state, "kv": a.kv, "attn": a.attn, "T": a.T, "target_s": a.target_s, "pause_s": a.pause_s,
               "warmup_calls": a.warmup_calls, "dtype": a.dtype, "batch_size": 1,
               "layer_counts": {k: kinds.count(k) for k in ("mamba", "attention", "mlp")},
               "prefill": "one pass (chunked prefill unsupported by the Mamba mixer)",
@@ -332,7 +351,7 @@ def main():
             todo_c = [c for c in todo_names if any((L, c, t) not in done for t in range(a.T))]
             if not todo_c:
                 continue
-            cache, got, step_in, kv0, snap = capture(model, ids, L, layers, a.device)
+            cache, got, step_in, kv0, snap = capture(model, ids, L, layers, a.device, a.kv)
             fns = make_fns(model, cache, got, step_in, kv0, snap, layers, a.state)
             print(f"\n== context {L} (cache {cache.get_seq_length()} tokens, state {a.state}) ==", flush=True)
             for comp in todo_c:
@@ -345,6 +364,7 @@ def main():
                     row["trial"] = todo[i]
                     base, _, lay = comp.partition("@")
                     rec.write({"experiment": experiment, "method": "clear", "context": L, "component": comp,
+                               "kv": a.kv, "attn": a.attn,
                                "kind": base, "layer": int(lay) if lay else None, "state": a.state,
                                "t_call_probe_s": t_call, **row})
                     vals.append((row["E_end_mJ"] - row["E_start_mJ"]) / N)

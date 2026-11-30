@@ -1,0 +1,179 @@
+Nemotron attention ablation on GPU 1 until 18:00 (227 min); logs in results/logs/mamba/nemotron_attn_ada_20261130
+[run ] Nemotron_decode_attn_cat_repeat (~14 min, 227 min left) started 14:12
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 138.24it/s]
+GPU: NVIDIA RTX 6000 Ada Generation; context text {'prompt_len': 508, 'text_from': ['aime2025/I-11 t0'], 'n_tokens': 33313}; contexts [256, 1024, 4096, 8192, 16384, 32768]
+Measuring idle power for 30 s ...
+  idle: 47.6 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_attn_cat_repeat/20261130-141326_Nemotron_decode_attn_cat_repeat_gpu1_684e0b79
+
+== context 256 (cache 256 tokens, state evolve) ==
+  a_block@14         N=   5519     362.4 us/call      58.687 mJ/call  (std  6.0%)
+  a_mixer@14         N=  11589     172.6 us/call      43.450 mJ/call  (std  4.1%)
+  a_sdpa@14          N=  97520      20.5 us/call       2.679 mJ/call  (std  4.9%)
+  full_step          N=     59   34083.9 us/call    6832.269 mJ/call  (std  3.9%)
+
+== context 1024 (cache 1024 tokens, state evolve) ==
+  a_block@14         N=   5552     360.3 us/call      71.251 mJ/call  (std  4.8%)
+  a_mixer@14         N=  11153     179.3 us/call      47.625 mJ/call  (std  6.1%)
+  a_sdpa@14          N=  96865      20.6 us/call       4.645 mJ/call  (std  4.1%)
+  full_step          N=     59   33957.0 us/call    7143.149 mJ/call  (std  4.7%)
+
+== context 4096 (cache 4096 tokens, state evolve) ==
+  a_block@14         N=   4812     415.7 us/call      90.723 mJ/call  (std  5.6%)
+  a_mixer@14         N=   6720     297.6 us/call      88.188 mJ/call  (std  4.7%)
+  a_sdpa@14          N=  52052      38.4 us/call       9.391 mJ/call  (std  4.2%)
+  full_step          N=     61   33238.3 us/call    7366.952 mJ/call  (std  3.7%)
+
+== context 8192 (cache 8192 tokens, state evolve) ==
+  a_block@14         N=   2686     744.9 us/call     175.199 mJ/call  (std  4.8%)
+  a_mixer@14         N=   3315     603.5 us/call     171.309 mJ/call  (std  4.4%)
+  a_sdpa@14          N=  10569     189.2 us/call      49.542 mJ/call  (std  2.7%)
+  full_step          N=     58   34825.1 us/call    7667.047 mJ/call  (std  5.2%)
+
+== context 16384 (cache 16384 tokens, state evolve) ==
+  a_block@14         N=   1523    1313.5 us/call     330.275 mJ/call  (std  3.8%)
+  a_mixer@14         N=   1707    1171.7 us/call     323.667 mJ/call  (std  3.4%)
+  a_sdpa@14          N=   5424     368.7 us/call      96.800 mJ/call  (std  3.3%)
+  full_step          N=     56   36349.8 us/call    8605.850 mJ/call  (std  5.6%)
+
+== context 32768 (cache 32768 tokens, state evolve) ==
+  a_block@14         N=    893    2240.8 us/call     604.004 mJ/call  (std  3.4%)
+  a_mixer@14         N=    913    2191.1 us/call     625.622 mJ/call  (std  3.5%)
+  a_sdpa@14          N=   2753     726.6 us/call     192.791 mJ/call  (std  4.1%)
+  full_step          N=     50   40712.7 us/call    9816.528 mJ/call  (std  4.5%)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_attn_cat_repeat/20261130-141326_Nemotron_decode_attn_cat_repeat_gpu1_684e0b79
+[run ] Nemotron_decode_attn_cat_gqa (~14 min, 215 min left) started 14:24
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 139.25it/s]
+GPU: NVIDIA RTX 6000 Ada Generation; context text {'prompt_len': 508, 'text_from': ['aime2025/I-11 t0'], 'n_tokens': 33313}; contexts [256, 1024, 4096, 8192, 16384, 32768]
+Measuring idle power for 30 s ...
+  idle: 54.1 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_attn_cat_gqa/20261130-142506_Nemotron_decode_attn_cat_gqa_gpu1_99c7e883
+
+== context 256 (cache 256 tokens, state evolve) ==
+  a_block@14         N=   6265     319.3 us/call      54.787 mJ/call  (std  6.9%)
+  a_mixer@14         N=  13708     145.9 us/call      38.633 mJ/call  (std  4.0%)
+  a_sdpa@14          N=  83547      23.9 us/call       2.012 mJ/call  (std  7.8%)
+  full_step          N=     60   33389.3 us/call    6590.132 mJ/call  (std  4.7%)
+
+== context 1024 (cache 1024 tokens, state evolve) ==
+  a_block@14         N=   6389     313.1 us/call      57.741 mJ/call  (std  4.7%)
+  a_mixer@14         N=  12967     154.2 us/call      40.898 mJ/call  (std  5.5%)
+  a_sdpa@14          N=  83081      24.1 us/call       2.569 mJ/call  (std  7.9%)
+  full_step          N=     61   33154.1 us/call    6949.210 mJ/call  (std  4.6%)
+
+== context 4096 (cache 4096 tokens, state evolve) ==
+  a_block@14         N=   6222     321.5 us/call      65.666 mJ/call  (std  5.2%)
+  a_mixer@14         N=  10796     185.3 us/call      50.036 mJ/call  (std  4.4%)
+  a_sdpa@14          N=  83794      23.9 us/call       4.442 mJ/call  (std  3.9%)
+  full_step          N=     61   33093.8 us/call    7062.461 mJ/call  (std  4.4%)
+
+== context 8192 (cache 8192 tokens, state evolve) ==
+  a_block@14         N=   5370     372.5 us/call      75.854 mJ/call  (std  6.4%)
+  a_mixer@14         N=   8957     223.3 us/call      59.011 mJ/call  (std  6.2%)
+  a_sdpa@14          N=  82935      24.1 us/call       5.823 mJ/call  (std  5.9%)
+  full_step          N=     61   33129.4 us/call    7172.795 mJ/call  (std  6.0%)
+
+== context 16384 (cache 16384 tokens, state evolve) ==
+  a_block@14         N=   3912     511.3 us/call     107.687 mJ/call  (std  6.2%)
+  a_mixer@14         N=   5606     356.8 us/call     100.243 mJ/call  (std  4.1%)
+  a_sdpa@14          N=  68197      29.3 us/call       8.021 mJ/call  (std  3.7%)
+  full_step          N=     60   33498.8 us/call    7249.962 mJ/call  (std  4.0%)
+
+== context 32768 (cache 32768 tokens, state evolve) ==
+  a_block@14         N=   2692     743.1 us/call     194.382 mJ/call  (std  4.7%)
+  a_mixer@14         N=   3033     659.4 us/call     184.078 mJ/call  (std  4.4%)
+  a_sdpa@14          N=  12810     156.1 us/call      40.938 mJ/call  (std  1.8%)
+  full_step          N=     57   35167.1 us/call    7742.535 mJ/call  (std  4.9%)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_attn_cat_gqa/20261130-142506_Nemotron_decode_attn_cat_gqa_gpu1_99c7e883
+[run ] Nemotron_decode_attn_inplace_repeat (~14 min, 203 min left) started 14:36
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 140.53it/s]
+GPU: NVIDIA RTX 6000 Ada Generation; context text {'prompt_len': 508, 'text_from': ['aime2025/I-11 t0'], 'n_tokens': 33313}; contexts [256, 1024, 4096, 8192, 16384, 32768]
+Measuring idle power for 30 s ...
+  idle: 52.4 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_attn_inplace_repeat/20261130-143641_Nemotron_decode_attn_inplace_repeat_gpu1_f5127706
+
+== context 256 (cache 256 tokens, state evolve) ==
+  a_block@14         N=   5525     362.0 us/call      58.881 mJ/call  (std  5.5%)
+  a_mixer@14         N=  11563     173.0 us/call      43.352 mJ/call  (std  4.8%)
+  a_sdpa@14          N=  97737      20.5 us/call       2.746 mJ/call  (std  4.7%)
+  full_step          N=     60   33366.5 us/call    6815.870 mJ/call  (std  5.7%)
+
+== context 1024 (cache 1024 tokens, state evolve) ==
+  a_block@14         N=   5571     359.1 us/call      67.447 mJ/call  (std  5.6%)
+  a_mixer@14         N=  11657     171.6 us/call      45.321 mJ/call  (std  4.6%)
+  a_sdpa@14          N=  95742      20.9 us/call       4.466 mJ/call  (std  6.1%)
+  full_step          N=     61   33262.9 us/call    6962.520 mJ/call  (std  5.8%)
+
+== context 4096 (cache 4096 tokens, state evolve) ==
+  a_block@14         N=   5225     382.8 us/call      87.494 mJ/call  (std  4.4%)
+  a_mixer@14         N=   7812     256.0 us/call      74.325 mJ/call  (std  5.3%)
+  a_sdpa@14          N=  47874      41.8 us/call       9.407 mJ/call  (std  5.9%)
+  full_step          N=     60   33386.1 us/call    7147.712 mJ/call  (std  4.5%)
+
+== context 8192 (cache 8192 tokens, state evolve) ==
+  a_block@14         N=   3157     633.7 us/call     152.153 mJ/call  (std  5.3%)
+  a_mixer@14         N=   3838     521.2 us/call     141.705 mJ/call  (std  4.3%)
+  a_sdpa@14          N=  10551     189.6 us/call      50.169 mJ/call  (std  2.4%)
+  full_step          N=     59   34108.7 us/call    7461.080 mJ/call  (std  5.3%)
+
+== context 16384 (cache 16384 tokens, state evolve) ==
+  a_block@14         N=   1859    1076.1 us/call     278.664 mJ/call  (std  4.5%)
+  a_mixer@14         N=   2054     973.9 us/call     263.301 mJ/call  (std  3.2%)
+  a_sdpa@14          N=   5426     368.6 us/call      98.161 mJ/call  (std  2.5%)
+  full_step          N=     56   36097.3 us/call    8118.139 mJ/call  (std  3.9%)
+
+== context 32768 (cache 32768 tokens, state evolve) ==
+  a_block@14         N=   1080    1852.3 us/call     497.705 mJ/call  (std  3.3%)
+  a_mixer@14         N=   1125    1778.1 us/call     489.388 mJ/call  (std  4.2%)
+  a_sdpa@14          N=   2754     726.3 us/call     195.411 mJ/call  (std  2.1%)
+  full_step          N=     52   39098.3 us/call    9283.306 mJ/call  (std  6.4%)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_attn_inplace_repeat/20261130-143641_Nemotron_decode_attn_inplace_repeat_gpu1_f5127706
+[run ] Nemotron_decode_attn_inplace_gqa (~14 min, 192 min left) started 14:47
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 141.40it/s]
+GPU: NVIDIA RTX 6000 Ada Generation; context text {'prompt_len': 508, 'text_from': ['aime2025/I-11 t0'], 'n_tokens': 33313}; contexts [256, 1024, 4096, 8192, 16384, 32768]
+Measuring idle power for 30 s ...
+  idle: 53.3 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_attn_inplace_gqa/20261130-144819_Nemotron_decode_attn_inplace_gqa_gpu1_13951565
+
+== context 256 (cache 256 tokens, state evolve) ==
+  a_block@14         N=   6013     332.7 us/call      55.433 mJ/call  (std  5.7%)
+  a_mixer@14         N=  13940     143.5 us/call      37.809 mJ/call  (std  6.1%)
+  a_sdpa@14          N=  84442      23.7 us/call       1.915 mJ/call  (std  7.7%)
+  full_step          N=     60   33484.4 us/call    6878.795 mJ/call  (std  4.3%)
+
+== context 1024 (cache 1024 tokens, state evolve) ==
+  a_block@14         N=   6105     327.6 us/call      55.265 mJ/call  (std  4.8%)
+  a_mixer@14         N=  13833     144.6 us/call      38.236 mJ/call  (std  3.9%)
+  a_sdpa@14          N=  84795      23.6 us/call       2.555 mJ/call  (std  6.4%)
+  full_step          N=     60   33363.4 us/call    6902.555 mJ/call  (std  4.0%)
+
+== context 4096 (cache 4096 tokens, state evolve) ==
+  a_block@14         N=   6083     328.8 us/call      57.746 mJ/call  (std  6.2%)
+  a_mixer@14         N=  13191     151.6 us/call      40.015 mJ/call  (std  4.9%)
+  a_sdpa@14          N=  83111      24.1 us/call       4.332 mJ/call  (std  5.6%)
+  full_step          N=     60   33537.6 us/call    7021.778 mJ/call  (std  4.9%)
+
+== context 8192 (cache 8192 tokens, state evolve) ==
+  a_block@14         N=   6069     329.6 us/call      60.823 mJ/call  (std  5.0%)
+  a_mixer@14         N=  12865     155.5 us/call      41.657 mJ/call  (std  5.1%)
+  a_sdpa@14          N=  83148      24.1 us/call       5.707 mJ/call  (std  4.6%)
+  full_step          N=     60   33533.1 us/call    7055.995 mJ/call  (std  4.6%)
+
+== context 16384 (cache 16384 tokens, state evolve) ==
+  a_block@14         N=   5980     334.5 us/call      64.759 mJ/call  (std  6.8%)
+  a_mixer@14         N=  12236     163.5 us/call      43.390 mJ/call  (std  5.8%)
+  a_sdpa@14          N=  68755      29.1 us/call       8.053 mJ/call  (std  4.2%)
+  full_step          N=     60   33471.9 us/call    7231.427 mJ/call  (std  5.7%)
+
+== context 32768 (cache 32768 tokens, state evolve) ==
+  a_block@14         N=   5272     379.4 us/call      93.447 mJ/call  (std  6.4%)
+  a_mixer@14         N=   6890     290.3 us/call      76.350 mJ/call  (std  4.9%)
+  a_sdpa@14          N=  12877     155.3 us/call      41.152 mJ/call  (std  4.3%)
+  full_step          N=     60   33644.3 us/call    7282.955 mJ/call  (std  3.8%)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_decode_attn_inplace_gqa/20261130-144819_Nemotron_decode_attn_inplace_gqa_gpu1_13951565
+
+== Summary 14:59 ==
+Skipped for time: none
+Failed:           none
+Logs:             results/logs/mamba/nemotron_attn_ada_20261130
+Rerun the same command to continue: finished steps are skipped, stopped ones resume.

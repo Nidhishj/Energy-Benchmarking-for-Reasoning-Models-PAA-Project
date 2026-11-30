@@ -1,0 +1,31 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 138.91it/s]
+repeat cat    : argmax agree 100%, max|diff|/max|logit| 0.0088, len 1040
+repeat inplace: argmax agree 100%, max|diff|/max|logit| 0.0088, len 1040
+gqa    cat    : argmax agree 100%, max|diff|/max|logit| 0.0066, len 1040
+gqa    inplace: argmax agree 100%, max|diff|/max|logit| 0.0066, len 1040
+gqa ok on FLASH_ATTENTION
+/scratch/nidhish/tmp/claude/nemotron_attn_check.py:46: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:858.)
+  torch.nn.functional.scaled_dot_product_attention(q, k, k, enable_gqa=True)
+/scratch/nidhish/tmp/claude/nemotron_attn_check.py:46: UserWarning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 40, 1, 128], Key sizes(): [1, 8, 32769, 128], Value sizes(): [1, 8, 32769, 128] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:418.)
+  torch.nn.functional.scaled_dot_product_attention(q, k, k, enable_gqa=True)
+/scratch/nidhish/tmp/claude/nemotron_attn_check.py:46: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:860.)
+  torch.nn.functional.scaled_dot_product_attention(q, k, k, enable_gqa=True)
+/scratch/nidhish/tmp/claude/nemotron_attn_check.py:46: UserWarning: Flash attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:540.)
+  torch.nn.functional.scaled_dot_product_attention(q, k, k, enable_gqa=True)
+/scratch/nidhish/tmp/claude/nemotron_attn_check.py:46: UserWarning: CuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:862.)
+  torch.nn.functional.scaled_dot_product_attention(q, k, k, enable_gqa=True)
+/scratch/nidhish/tmp/claude/nemotron_attn_check.py:46: UserWarning: CuDNN attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:592.)
+  torch.nn.functional.scaled_dot_product_attention(q, k, k, enable_gqa=True)
+gqa NOT on EFFICIENT_ATTENTION No available kernel. Aborting execution.
+/scratch/nidhish/tmp/claude/nemotron_attn_check.py:46: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  torch.nn.functional.scaled_dot_product_attention(q, k, k, enable_gqa=True)
+/scratch/nidhish/tmp/claude/nemotron_attn_check.py:46: UserWarning: cudnn SDPA does not support sequence length 1. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:458.)
+  torch.nn.functional.scaled_dot_product_attention(q, k, k, enable_gqa=True)
+gqa NOT on CUDNN_ATTENTION No available kernel. Aborting execution.
+gqa ok on MATH
+default gqa kernels: ['void pytorch_flash::flash_fwd_splitkv_combine_kernel<Flash_f', 'void pytorch_flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne']
+repeat cat    : L=1024: 36.2 ms, L=8192: 36.7 ms, L=32768: 42.6 ms
+repeat inplace: L=1024: 36.4 ms, L=8192: 36.5 ms, L=32768: 41.6 ms
+gqa    cat    : L=1024: 36.1 ms, L=8192: 35.8 ms, L=32768: 36.8 ms
+gqa    inplace: L=1024: 35.9 ms, L=8192: 35.7 ms, L=32768: 35.7 ms
+CHECK DONE
