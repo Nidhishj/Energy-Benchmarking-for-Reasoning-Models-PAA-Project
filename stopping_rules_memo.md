@@ -154,3 +154,18 @@ Each rule has **one** free scalar, chosen leave-one-problem-out (LOPO). On stopp
      - the rule rankings change.
    - **It does not matter** if γ=0 ≈ γ=1, amplification ≈ 1 and the rankings agree. Then the honest claim is: *"energy-aware stopping on one GPU at batch 1 is position-weighted token stopping. The contribution is correct accounting (probes charged at c(L), tail weighting) and a hardware-portable budget, not a new signal."*
    - **My prior:** mostly the second outcome. The visible wins should come from short probes (R3/R5) and give-up (R4), which help in tokens too. Any energy-specific margin should be largest for R4.
+
+---
+
+## 6. Outcome (2026-12-04, `analysis/stop_rules_probes.py` → `results/tables/E2_stop_rules.md`)
+
+Simulated on the 1,737 probes (1k grid), LOPO, PRO 5000 live-decode pricing (c(L) = 4.69 + 1.08e-4·L J/token).
+
+- **No probe rule beats the fixed token cap.** The 16k cap saves 29% (66%, −2 answers). The LOPO cap (18k) saves 23% at 67%. The best rule, R6 (give-up at 16k + confidence), saves 18% at 66–67%. R4 alone gives the same.
+- **Confidence (R2) almost never fires safely:** 0–4% saved. Wrong answers are often confident.
+- **Answer stability (R3, agree-twice) fails:** accuracy 27–42%. Early forced answers repeat and are wrong (the confident-attractor failure mode).
+- **The hidden-state probe (LOPO logistic) is no better:** 11% saved at 66%.
+- **γ test: none.** With the give-up grid at 1k resolution, γ = 1, 2, 4 vs γ = 0 changes energy by 0 to −3 kJ/answer and accuracy by ≤ 0.8 pp. The prior in §4.5 holds: on one GPU at batch 1, energy-aware stopping is position-weighted token stopping.
+- **Ceiling:** stopping each trace at its first correct probe, and giving up at the first probe on traces that never get it right, saves 71% at 72%. The gap is the signal (recognising doomed traces early), not the accounting.
+- **E1 (Nidhish, `E1_energy_entropy.md`):** the energy residual predicts correctness at chance (AUC 0.41–0.49), while confidence predicts "right if stopped here" at AUC 0.95–0.97. Energy is a price, not a signal.
+- **Hardware:** the same decisions re-priced on the in-place KV cache, the Ada fit and measured Ada energy keep their ranking. The savings shift by ±3 pp.
