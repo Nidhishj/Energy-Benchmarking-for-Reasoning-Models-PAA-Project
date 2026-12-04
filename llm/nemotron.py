@@ -155,6 +155,44 @@ def patch_attention_gqa(model):
             blk.mixer.forward = types.MethodType(forward, blk.mixer)
 
 
+def patch_blocks_current_stream(model):
+    """NVIDIA's `NemotronHBlock.forward` (and `patch_attention_blocks`) run each block inside
+    `torch.cuda.stream(default_stream)`, "to avoid NaN issues when using multiple GPUs". On one GPU that is already the
+    current stream, so it changes nothing, except under CUDA-graph capture: capture records only the capturing (side)
+    stream, and the blocks' kernels would escape it. This rebinds every block to the same forward without the switch
+    (attention blocks keep their KV cache, as in `patch_attention_blocks`). For CUDA-graph runs only."""
+    import types
+
+    def forward(self, hidden_states, cache_params=None, cache_position=None, attention_mask=None):
+        residual = hidden_states
+        hidden_states = self.norm(hidden_states.to(dtype=self.norm.weight.dtype))
+        if self.residual_in_fp32:
+            residual = residual.to(torch.float32)
+        if self.block_type == "mamba":
+            hidden_states = self.mixer(hidden_states, cache_params=cache_params, cache_position=cache_position)
+        elif self.block_type == "attention":
+            if cache_position is not None and cache_position[0] > 0 and hidden_states.shape[1] > 1:
+                raise ValueError("chunked prefill is not supported by NVIDIA's Mamba mixer: prefill in one pass")
+            hidden_states = self.mixer(hidden_states, attention_mask=None, past_key_value=cache_params,
+                                       cache_position=cache_position)[0]
+        elif self.block_type == "mlp":
+            hidden_states = self.mixer(hidden_states)
+        else:
+            raise ValueError(f"Invalid block_type: {self.block_type}")
+        return residual + hidden_states
+
+    for blk in model.backbone.layers:
+        blk.forward = types.MethodType(forward, blk)
+
+
+def patch_skip_causal_mask(model):
+    """NemotronHModel.forward builds a 4-D causal mask for the attention blocks on every step, but no block uses it:
+    `patch_attention_blocks` (and NVIDIA's own block) call the attention mixer without a mask. Building it reads
+    `cache_position[-1]` on the host (a GPU sync when the positions are on the GPU) and launches a few small kernels.
+    This skips it. Needed for CUDA-graph capture and for CPU positions; changes no output."""
+    model.backbone._update_causal_mask = lambda *args, **kwargs: None
+
+
 def patch_generate(model):
     """Make generate() hand its cache to forward(cache_params=...). generate() must be given
     `past_key_values=make_cache(model)`: the cache it would build itself is NVIDIA's unfixed class."""

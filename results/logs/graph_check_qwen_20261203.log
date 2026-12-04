@@ -1,0 +1,4 @@
+L=  1024 dynamic : normal  25.65 ms/step, graph  19.88 ms/step; argmax same True, rel diff 0.0000
+L=  1024 inplace : normal  24.92 ms/step, graph  19.24 ms/step; argmax same True, rel diff 0.0000
+L= 16384 dynamic : normal  34.73 ms/step, graph  27.15 ms/step; argmax same True, rel diff 0.0000
+L= 16384 inplace : normal  29.49 ms/step, graph  21.79 ms/step; argmax same True, rel diff 0.0000

@@ -47,6 +47,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from energy import GpuBusy, Recorder, clear_measure, get_meter  # noqa: E402
+from energy.graphs import graphed  # noqa: E402
 from llm import nemotron  # noqa: E402
 
 MAMBA = ["m_block", "m_norm", "m_mixer", "m_in_proj", "m_conv", "m_ssm", "m_gnorm", "m_out_proj"]
@@ -73,6 +74,13 @@ def parse_args():
                    help="attention KV cache: NVIDIA's torch.cat (default) or written in place")
     p.add_argument("--attn", choices=["repeat", "gqa"], default="repeat",
                    help="attention: NVIDIA's repeat_kv + SDPA (default) or SDPA enable_gqa on the 8 KV heads")
+    p.add_argument("--positions", choices=["gpu", "cpu"], default="gpu",
+                   help="cache_position on the GPU (as generate() passes it: every Mamba layer's `cache_position[0] > 0` "
+                        "check is then a host sync) or on the CPU (no syncs; needs --skip-causal-mask)")
+    p.add_argument("--skip-causal-mask", action="store_true",
+                   help="do not build the unused 4-D attention mask each step (llm.nemotron.patch_skip_causal_mask)")
+    p.add_argument("--graph", action="store_true",
+                   help="replay each component as a CUDA graph (implies --positions cpu --skip-causal-mask)")
     p.add_argument("--T", type=int, default=10)
     p.add_argument("--target-s", type=float, default=2.0)
     p.add_argument("--pause-s", type=float, default=0.5)
@@ -308,6 +316,10 @@ def time_per_call(fn, meter, n: int = 50) -> float:
 
 def main():
     a = parse_args()
+    if a.graph:
+        a.positions, a.skip_causal_mask = "cpu", True
+    if a.positions == "cpu" and not a.skip_causal_mask:
+        sys.exit("--positions cpu needs --skip-causal-mask (the unused mask is built from the positions on the GPU)")
     if not torch.cuda.is_available():
         sys.exit("CUDA not available")
     meter = get_meter(False)
@@ -317,6 +329,10 @@ def main():
     meter.strict = not a.allow_busy
 
     tok, model = nemotron.load_model(a.model, a.dtype, a.device, attn=a.attn)
+    if a.skip_causal_mask:
+        nemotron.patch_skip_causal_mask(model)
+    if a.graph:
+        nemotron.patch_blocks_current_stream(model)
     kinds = nemotron.layer_kinds(model)
     layers = {"mamba": a.mamba_layers, "mlp": a.mlp_layers, "attn": a.attn_layers}
     for kind, want in [("mamba", "mamba"), ("mlp", "mlp"), ("attn", "attention")]:
@@ -333,7 +349,8 @@ def main():
     todo_names = targets(a.components, layers, a.state)
     config = {"source_run": json.loads((Path(a.source) / "run.json").read_text())["run_id"], "problem_id": a.problem,
               "trace_trial": a.trial, "context_text": ctx, "contexts": contexts, "components": todo_names,
-              "layers": layers, "state": a.state, "kv": a.kv, "attn": a.attn, "T": a.T, "target_s": a.target_s, "pause_s": a.pause_s,
+              "layers": layers, "state": a.state, "kv": a.kv, "attn": a.attn,
+              "positions": a.positions, "skip_causal_mask": a.skip_causal_mask, "graph": a.graph, "T": a.T, "target_s": a.target_s, "pause_s": a.pause_s,
               "warmup_calls": a.warmup_calls, "dtype": a.dtype, "batch_size": 1,
               "layer_counts": {k: kinds.count(k) for k in ("mamba", "attention", "mlp")},
               "prefill": "one pass (chunked prefill unsupported by the Mamba mixer)",
@@ -352,22 +369,37 @@ def main():
             if not todo_c:
                 continue
             cache, got, step_in, kv0, snap = capture(model, ids, L, layers, a.device, a.kv)
+            if a.positions == "cpu":  # recorded kwargs and the full step get the positions on the CPU
+                step_in["cache_position"] = step_in["cache_position"].cpu()
+                for name, (args_, kw) in got.items():
+                    if isinstance(kw.get("cache_position"), torch.Tensor):
+                        kw["cache_position"] = kw["cache_position"].cpu()
             fns = make_fns(model, cache, got, step_in, kv0, snap, layers, a.state)
             print(f"\n== context {L} (cache {cache.get_seq_length()} tokens, state {a.state}) ==", flush=True)
             for comp in todo_c:
                 todo = [t for t in range(a.T) if (L, comp, t) not in done]
-                t_call = time_per_call(fns[comp], meter)
+                fn = fns[comp]
+                if a.graph:
+                    try:
+                        fn = graphed(fn)
+                    except RuntimeError as e:
+                        print(f"  {comp:18s} graph capture failed: {str(e)[:200]}", flush=True)
+                        rec.write({"experiment": experiment, "method": "error", "context": L, "component": comp,
+                                   "trial": -1, "error": str(e)[:2000]})
+                        continue
+                t_call = time_per_call(fn, meter)
                 N = max(10, math.ceil(a.target_s / t_call))
                 vals = []
-                for i, row in enumerate(clear_measure(fns[comp], meter, N=N, T=len(todo), pause_s=a.pause_s,
+                for i, row in enumerate(clear_measure(fn, meter, N=N, T=len(todo), pause_s=a.pause_s,
                                                       warmup_calls=a.warmup_calls)):
                     row["trial"] = todo[i]
                     base, _, lay = comp.partition("@")
                     rec.write({"experiment": experiment, "method": "clear", "context": L, "component": comp,
-                               "kv": a.kv, "attn": a.attn,
+                               "kv": a.kv, "attn": a.attn, "positions": a.positions, "graph": a.graph,
                                "kind": base, "layer": int(lay) if lay else None, "state": a.state,
                                "t_call_probe_s": t_call, **row})
                     vals.append((row["E_end_mJ"] - row["E_start_mJ"]) / N)
+                del fn
                 m = sum(vals) / len(vals)
                 sd = (sum((v - m) ** 2 for v in vals) / max(1, len(vals) - 1)) ** 0.5
                 print(f"  {comp:18s} N={N:7d} {1e6 * t_call:9.1f} us/call  {m:10.3f} mJ/call  "

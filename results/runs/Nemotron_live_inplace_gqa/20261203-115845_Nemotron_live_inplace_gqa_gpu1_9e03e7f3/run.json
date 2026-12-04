@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "run_id": "20261203-115845_Nemotron_live_inplace_gqa_gpu1_9e03e7f3",
+  "session_id": "20261203-115845_server_gpu1",
+  "experiment": "Nemotron_live_inplace_gqa",
+  "git_commit": "9401c4c",
+  "git_dirty": true,
+  "command": "/scratch/nidhish/envs/mamba/bin/python expa/run_nemotron_live.py --source results/runs/B2b_aime/20261117-000045_B2b_aime_gpu1_725358c0 --problem aime2025/I-11 --trial 0 --window 512 --kv inplace --attn gqa --tag inplace_gqa",
+  "cwd": "/scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project",
+  "model": {
+    "id": "nvidia/NVIDIA-Nemotron-Nano-9B-v2",
+    "local_path": "models/nvidia--NVIDIA-Nemotron-Nano-9B-v2",
+    "revision": null,
+    "class": "NemotronHForCausalLM",
+    "dtype": "bf16",
+    "attn_impl": "eager",
+    "n_layers": 56,
+    "layer_counts": {
+      "mamba": 27,
+      "attention": 4,
+      "mlp": 25
+    },
+    "fast_path": true
+  },
+  "config": {
+    "source_run": "20261117-000045_B2b_aime_gpu1_725358c0",
+    "problem_id": "aime2025/I-11",
+    "trace_trial": 0,
+    "context_text": {
+      "prompt_len": 508,
+      "text_from": [
+        "aime2025/I-11 t0"
+      ],
+      "n_tokens": 33313
+    },
+    "prompt_len": 508,
+    "end": 33280,
+    "window": 512,
+    "kv": "inplace",
+    "attn": "gqa",
+    "dtype": "bf16",
+    "batch_size": 1,
+    "method": "teacher-forced decode, one forward per token, logits_to_keep=1; synced reads per window; one-pass prefill (unmeasured); warm-up on a separate cache"
+  },
+  "config_hash": "9e03e7f3",
+  "status": "complete",
+  "started": "20261203-115845",
+  "finished": "20261203-121632"
+}

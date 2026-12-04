@@ -1,0 +1,6 @@
+L=  1024 normal (gpu positions)  :  36.67 ms/step; first call vs second call: argmax same True, rel diff 0.0000
+L=  1024 cpu positions + no mask :  22.68 ms/step; first call vs second call: argmax same True, rel diff 0.0000
+L=  1024 graph                   :  19.21 ms/step; first call vs graph replay: argmax same True, rel diff 0.0000
+L= 16384 normal (gpu positions)  :  35.35 ms/step; first call vs second call: argmax same True, rel diff 0.0000
+L= 16384 cpu positions + no mask :  21.74 ms/step; first call vs second call: argmax same True, rel diff 0.0000
+L= 16384 graph                   :  19.84 ms/step; first call vs graph replay: argmax same True, rel diff 0.0000

@@ -18,6 +18,8 @@ Ablations (Phase 3):
   --cache inplace       KV cache written in place (llm/inplace_cache.py) instead of torch.cat every step
   --sdpa-backend X      force one SDPA kernel (flash / efficient / math / cudnn); --attn eager for no SDPA at all
   --no-sync             counter read without syncing the GPU first
+  --graph               replay each component as a CUDA graph (energy/graphs.py): one launch per call instead of
+                        one per kernel, i.e. no CPU launch overhead between calls (measurement-fix / host ablation)
   --cycle-layers        replay input_norm/attention/post_norm/mlp/layer over all 36 layers in model order (each with
                         its own captured inputs and cache) instead of one layer N times; energy per call is then the
                         mean over layers
@@ -39,6 +41,7 @@ from transformers import DynamicCache
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from energy import GpuBusy, Recorder, clear_measure, get_meter  # noqa: E402
+from energy.graphs import graphed  # noqa: E402
 from llm import qwen  # noqa: E402
 from llm.inplace_cache import FrozenInplace, InplaceCache  # noqa: E402
 
@@ -79,6 +82,7 @@ def parse_args():
     p.add_argument("--no-sync", action="store_true", help="read the energy counter without syncing the GPU")
     p.add_argument("--cycle-layers", action="store_true",
                    help="replay per-layer components over all layers in order instead of one layer N times")
+    p.add_argument("--graph", action="store_true", help="replay each component as a CUDA graph")
     p.add_argument("--prefill-chunk", type=int, default=8192)
     p.add_argument("--idle-s", type=float, default=30.0)
     p.add_argument("--allow-busy", action="store_true")
@@ -218,6 +222,8 @@ def time_per_call(fn, meter, n: int = 50) -> float:
 
 def main():
     a = parse_args()
+    if a.graph and a.cycle_layers:
+        sys.exit("--graph and --cycle-layers cannot be combined (a graph replays one fixed layer)")
     if not torch.cuda.is_available():
         sys.exit("CUDA not available")
     src = Path(a.source)
@@ -246,11 +252,12 @@ def main():
               "layer": a.layer, "components": a.components, "T": a.T, "target_s": a.target_s,
               "pause_s": a.pause_s, "warmup_calls": a.warmup_calls, "dtype": a.dtype, "attn_impl": a.attn,
               "batch_size": 1, "n_layers": model.config.num_hidden_layers,
-              "cache": a.cache, "sdpa_backend": a.sdpa_backend, "sync": not a.no_sync, "cycle_layers": a.cycle_layers,
+              "cache": a.cache, "sdpa_backend": a.sdpa_backend, "sync": not a.no_sync, "cycle_layers": a.cycle_layers, "graph": a.graph,
               "replay": ("attention/layer: frozen cache (cat, no store); full_step: real DynamicCache + crop"
                          if a.cache == "dynamic" else
                          "attention/layer: frozen in-place buffer (write slot L, no store); full_step: InplaceCache + crop")
-              + ("; per-layer components cycled over all layers" if a.cycle_layers else "")}
+              + ("; per-layer components cycled over all layers" if a.cycle_layers else "")
+              + ("; every component replayed as a CUDA graph (one launch per call)" if a.graph else "")}
     experiment = "A_decode" + (f"_{a.tag}" if a.tag else "")
     rec = Recorder(experiment, config, qwen.model_info(model, a.model_id, a.model, a.dtype), meter, idle,
                    resume_dir=a.resume)
@@ -272,15 +279,21 @@ def main():
             for comp in todo_c:
                 todo = [t for t in range(a.T) if (L, comp, t) not in done]
                 try:
-                    t_call = time_per_call(fns[comp], meter)
-                except RuntimeError as e:  # a forced SDPA kernel that cannot run these inputs
+                    fn = fns[comp]
+                    if a.graph:
+                        if comp == "full_step":  # same step, cut back with a Python int (no .item() sync in a graph)
+                            fn = lambda L=L: (model(**step_in, past_key_values=cache, use_cache=True,
+                                                    logits_to_keep=1), cache.crop(L))
+                        fn = graphed(fn)
+                    t_call = time_per_call(fn, meter)
+                except RuntimeError as e:  # a forced SDPA kernel that cannot run these inputs, or a failed capture
                     print(f"  {comp:10s} cannot run: {str(e).splitlines()[0][:200]}", flush=True)
                     rec.write({"experiment": experiment, "method": "error", "context": L, "layer": a.layer,
                                "component": comp, "trial": -1, "error": str(e)[:2000]})
                     continue
                 N = max(10, math.ceil(a.target_s / t_call))
                 vals = []
-                for i, row in enumerate(clear_measure(fns[comp], meter, N=N, T=len(todo), pause_s=a.pause_s,
+                for i, row in enumerate(clear_measure(fn, meter, N=N, T=len(todo), pause_s=a.pause_s,
                                                       warmup_calls=a.warmup_calls, sync=not a.no_sync)):
                     row["trial"] = todo[i]
                     rec.write({"experiment": experiment, "method": "clear", "context": L, "layer": a.layer,
@@ -288,6 +301,7 @@ def main():
                     vals.append((row["E_end_mJ"] - row["E_start_mJ"]) / N)
                 m = sum(vals) / len(vals)
                 sd = (sum((v - m) ** 2 for v in vals) / max(1, len(vals) - 1)) ** 0.5
+                del fn
                 print(f"  {comp:10s} N={N:6d} {1e6 * t_call:8.1f} us/call  {m:9.3f} mJ/call  "
                       f"(std {100 * sd / m if m else 0:4.1f}%)", flush=True)
             del cache, got, fns

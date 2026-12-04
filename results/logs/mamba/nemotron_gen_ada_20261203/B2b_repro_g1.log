@@ -1,0 +1,12 @@
+GPU: NVIDIA RTX 6000 Ada Generation
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 126.23it/s]
+Measuring idle power for 10 s ...
+  idle: 62.5 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/B2b_repro_g1/20261203-225633_B2b_repro_g1_gpu1_8826de02
+off t0 test/algebra/858.json                  L4   585 tok   15.2 s   3430.5 J zeus   3430.5 J  5864.2 mJ/tok OK 
+off t0 test/algebra/246.json                  L4   546 tok   14.3 s   3358.3 J zeus   3358.3 J  6150.6 mJ/tok OK 
+off t0 test/algebra/733.json                  L5   984 tok   25.6 s   6207.4 J zeus   6207.4 J  6308.4 mJ/tok OK 
+on  t0 test/algebra/858.json                  L4  2062 tok   53.6 s  13345.3 J zeus  13345.3 J  6472.0 mJ/tok OK 
+on  t0 test/algebra/246.json                  L4  2818 tok   73.1 s  18727.7 J zeus  18727.7 J  6645.8 mJ/tok OK 
+on  t0 test/algebra/733.json                  L5  6639 tok  172.4 s  45439.2 J zeus  45439.2 J  6844.3 mJ/tok OK 
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/B2b_repro_g1/20261203-225633_B2b_repro_g1_gpu1_8826de02

@@ -1,0 +1,37 @@
+Nemotron live decode on GPU 1 until 20:00 (502 min); logs in results/logs/mamba/nemotron_live_ada_20261203
+[run ] Nemotron_live_cat_repeat (~28 min, 502 min left) started 11:37
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 151.07it/s]
+GPU: NVIDIA RTX 6000 Ada Generation; text ['aime2025/I-11 t0']: prompt 508, live decode to 33280, kv cat, attn repeat
+Measuring idle power for 30 s ...
+  idle: 47.4 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_live_cat_repeat/20261203-113807_Nemotron_live_cat_repeat_gpu1_979982e4
+  L=   508:  6.783 J/token,  33.17 ms/token  (   17 s)
+  L=  4604:  7.515 J/token,  33.16 ms/token  (  153 s)
+  L=  8700:  7.958 J/token,  34.23 ms/token  (  293 s)
+  L= 12796:  8.462 J/token,  35.50 ms/token  (  436 s)
+  L= 16892:  8.820 J/token,  36.41 ms/token  (  583 s)
+  L= 20988:  9.146 J/token,  37.19 ms/token  (  735 s)
+  L= 25084:  9.565 J/token,  38.70 ms/token  (  890 s)
+  L= 29180:  9.811 J/token,  39.09 ms/token  ( 1049 s)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_live_cat_repeat/20261203-113807_Nemotron_live_cat_repeat_gpu1_979982e4
+[run ] Nemotron_live_inplace_gqa (~25 min, 481 min left) started 11:58
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 154.98it/s]
+GPU: NVIDIA RTX 6000 Ada Generation; text ['aime2025/I-11 t0']: prompt 508, live decode to 33280, kv inplace, attn gqa
+Measuring idle power for 30 s ...
+  idle: 52.9 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_live_inplace_gqa/20261203-115845_Nemotron_live_inplace_gqa_gpu1_9e03e7f3
+  L=   508:  6.828 J/token,  32.36 ms/token  (   17 s)
+  L=  4604:  7.252 J/token,  32.22 ms/token  (  149 s)
+  L=  8700:  7.303 J/token,  32.23 ms/token  (  282 s)
+  L= 12796:  7.328 J/token,  32.26 ms/token  (  414 s)
+  L= 16892:  7.369 J/token,  32.24 ms/token  (  546 s)
+  L= 20988:  7.312 J/token,  32.22 ms/token  (  679 s)
+  L= 25084:  7.328 J/token,  32.22 ms/token  (  811 s)
+  L= 29180:  7.250 J/token,  32.35 ms/token  (  943 s)
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_live_inplace_gqa/20261203-115845_Nemotron_live_inplace_gqa_gpu1_9e03e7f3
+
+== Summary 12:16 ==
+Skipped for time: none
+Failed:           none
+Logs:             results/logs/mamba/nemotron_live_ada_20261203
+Rerun the same command to continue: finished steps are skipped, stopped ones resume.

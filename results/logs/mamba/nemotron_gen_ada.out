@@ -1,0 +1,67 @@
+Nemotron S0 on GPU 1 until 09:00 (603 min); logs in results/logs/mamba/nemotron_gen_ada_20261203
+[run ] B2b_repro_g1 (~10 min, 603 min left) started 22:56
+GPU: NVIDIA RTX 6000 Ada Generation
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 126.23it/s]
+Measuring idle power for 10 s ...
+  idle: 62.5 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/B2b_repro_g1/20261203-225633_B2b_repro_g1_gpu1_8826de02
+off t0 test/algebra/858.json                  L4   585 tok   15.2 s   3430.5 J zeus   3430.5 J  5864.2 mJ/tok OK 
+off t0 test/algebra/246.json                  L4   546 tok   14.3 s   3358.3 J zeus   3358.3 J  6150.6 mJ/tok OK 
+off t0 test/algebra/733.json                  L5   984 tok   25.6 s   6207.4 J zeus   6207.4 J  6308.4 mJ/tok OK 
+on  t0 test/algebra/858.json                  L4  2062 tok   53.6 s  13345.3 J zeus  13345.3 J  6472.0 mJ/tok OK 
+on  t0 test/algebra/246.json                  L4  2818 tok   73.1 s  18727.7 J zeus  18727.7 J  6645.8 mJ/tok OK 
+on  t0 test/algebra/733.json                  L5  6639 tok  172.4 s  45439.2 J zeus  45439.2 J  6844.3 mJ/tok OK 
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/B2b_repro_g1/20261203-225633_B2b_repro_g1_gpu1_8826de02
+| Problem | Mode | Reference mJ/token | New mJ/token | Difference |
+|---|---|---|---|---|
+| test/algebra/246.json | off | 5998.3 | 6150.6 | +2.5% |
+| test/algebra/246.json | on | 6782.9 | 6645.8 | -2.0% |
+| test/algebra/733.json | off | 6378.5 | 6308.4 | -1.1% |
+| test/algebra/733.json | on | 6901.0 | 6844.3 | -0.8% |
+| test/algebra/858.json | off | 6047.3 | 5864.2 | -3.0% |
+| test/algebra/858.json | on | 6574.4 | 6472.0 | -1.6% |
+
+Largest difference 3.0% (limit 5%): PASS
+[run ] Nemotron_gen_aime (~240 min, 597 min left) started 23:02
+GPU: NVIDIA RTX 6000 Ada Generation
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 139.78it/s]
+Measuring idle power for 30 s ...
+  idle: 55.5 W
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_gen_aime/20261203-230309_Nemotron_gen_aime_gpu1_5ba13d60
+off t0 aime2025/I-1        859 tok    21.3 s    5416.6 J zeus   5416.6 J  6305.7 mJ/tok BAD pred=49 gold=70
+off t0 aime2025/I-2       1193 tok    29.5 s    7678.4 J zeus   7678.4 J  6436.2 mJ/tok BAD pred=576 gold=588
+off t0 aime2025/I-3        767 tok    18.9 s    4936.3 J zeus   4936.3 J  6435.9 mJ/tok BAD pred=756 gold=16
+off t0 aime2025/I-4       1054 tok    26.0 s    6793.2 J zeus   6793.2 J  6445.2 mJ/tok OK  pred=117 gold=117
+off t0 aime2025/I-5       1001 tok    24.6 s    6549.4 J zeus   6549.4 J  6542.8 mJ/tok BAD pred=16407 gold=279
+off t0 aime2025/I-6       1165 tok    28.7 s    7617.4 J zeus   7617.4 J  6538.6 mJ/tok BAD pred=288 gold=504
+off t0 aime2025/I-7        410 tok    10.2 s    2616.7 J zeus   2616.7 J  6382.2 mJ/tok BAD pred=13 gold=821
+off t0 aime2025/I-8       1258 tok    31.0 s    8247.3 J zeus   8247.3 J  6555.9 mJ/tok BAD pred=74 gold=77
+off t0 aime2025/I-9       1138 tok    28.1 s    7439.0 J zeus   7439.0 J  6536.9 mJ/tok BAD pred=4 gold=62
+off t0 aime2025/I-10      1230 tok    30.4 s    8101.2 J zeus   8101.2 J  6586.3 mJ/tok BAD pred=44 gold=81
+off t0 aime2025/I-11       746 tok    18.4 s    4897.5 J zeus   4897.5 J  6565.0 mJ/tok BAD pred=2 gold=259
+off t0 aime2025/I-12      1430 tok    35.1 s    9435.9 J zeus   9435.9 J  6598.5 mJ/tok BAD pred=628 gold=510
+off t0 aime2025/I-13       525 tok    13.0 s    3419.5 J zeus   3419.5 J  6513.2 mJ/tok BAD pred=379 gold=204
+off t0 aime2025/I-14       874 tok    21.5 s    5728.1 J zeus   5728.1 J  6553.9 mJ/tok BAD pred=100 gold=60
+off t0 aime2025/I-15      1452 tok    35.8 s    9534.8 J zeus   9534.8 J  6566.7 mJ/tok BAD pred=583 gold=735
+on  t0 aime2025/I-1       3630 tok    90.0 s   24143.5 J zeus  24143.5 J  6651.1 mJ/tok OK  pred=70 gold=70
+on  t0 aime2025/I-2      14429 tok   358.4 s   96396.8 J zeus  96396.8 J  6680.8 mJ/tok OK  pred=588 gold=588
+on  t0 aime2025/I-3      11142 tok   276.1 s   74167.7 J zeus  74167.7 J  6656.6 mJ/tok OK  pred=16 gold=16
+on  t0 aime2025/I-4      16153 tok   401.5 s  107882.0 J zeus 107882.0 J  6678.8 mJ/tok OK  pred=117 gold=117
+on  t0 aime2025/I-5      32768 tok   812.0 s  218063.1 J zeus 218063.1 J  6654.8 mJ/tok BAD pred=None gold=279 CAP
+on  t0 aime2025/I-6       3382 tok    84.1 s   22556.1 J zeus  22556.1 J  6669.5 mJ/tok OK  pred=504 gold=504
+on  t0 aime2025/I-7      10882 tok   269.6 s   72436.5 J zeus  72436.5 J  6656.5 mJ/tok BAD pred=139 gold=821
+on  t0 aime2025/I-8       3858 tok    95.8 s   25699.7 J zeus  25699.7 J  6661.4 mJ/tok OK  pred=77 gold=77
+on  t0 aime2025/I-9      32768 tok   813.9 s  218602.0 J zeus 218602.0 J  6671.2 mJ/tok BAD pred=None gold=62 CAP
+on  t0 aime2025/I-10     18592 tok   460.9 s  123792.0 J zeus 123792.0 J  6658.3 mJ/tok OK  pred=81 gold=81
+on  t0 aime2025/I-11     32768 tok   812.7 s  218433.4 J zeus 218433.4 J  6666.1 mJ/tok BAD pred=None gold=259 CAP
+on  t0 aime2025/I-12     32768 tok   810.7 s  217500.1 J zeus 217500.1 J  6637.6 mJ/tok BAD pred=None gold=510 CAP
+on  t0 aime2025/I-13     32619 tok   809.2 s  217152.5 J zeus 217152.5 J  6657.2 mJ/tok BAD pred=\frac{610}{3} gold=204
+on  t0 aime2025/I-14     32768 tok   810.9 s  217948.5 J zeus 217948.5 J  6651.3 mJ/tok BAD pred=None gold=60 CAP
+on  t0 aime2025/I-15     32768 tok   811.7 s  218135.8 J zeus 218135.8 J  6657.0 mJ/tok BAD pred=None gold=735 CAP
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Nemotron_gen_aime/20261203-230309_Nemotron_gen_aime_gpu1_5ba13d60
+
+== Summary 01:18 ==
+Skipped for time: none
+Failed:           none
+Logs:             results/logs/mamba/nemotron_gen_ada_20261203
+Rerun the same command to continue: finished steps are skipped, stopped ones resume.
