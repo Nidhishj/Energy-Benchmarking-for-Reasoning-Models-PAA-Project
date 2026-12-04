@@ -1,0 +1,64 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 142.89it/s]
+GPU: NVIDIA RTX 6000 Ada Generation; 60 traces; probe every 128 tokens; probe = 10 tokens
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Probe_signals_fine128/20261204-153727_Probe_signals_fine128_gpu0_e9206c7b
+  [1/60] aime2024/I-1 t0: 29 probes, think 3723 tok, 7 s
+  [2/60] aime2024/I-10 t0: 99 probes, think 12728 tok, 27 s
+  [3/60] aime2024/I-11 t0: 244 probes, think 31268 tok, 78 s
+  [4/60] aime2024/I-12 t0: 183 probes, think 23438 tok, 47 s
+  [5/60] aime2024/I-13 t0: 98 probes, think 12558 tok, 25 s
+  [6/60] aime2024/I-14 t0: 73 probes, think 9382 tok, 19 s
+  [7/60] aime2024/I-15 t0: 87 probes, think 11156 tok, 22 s
+  [8/60] aime2024/I-2 t0: 33 probes, think 4303 tok, 7 s
+  [9/60] aime2024/I-3 t0: 59 probes, think 7564 tok, 14 s
+  [10/60] aime2024/I-4 t0: 59 probes, think 7680 tok, 14 s
+  [11/60] aime2024/I-5 t0: 100 probes, think 12801 tok, 26 s
+  [12/60] aime2024/I-6 t0: 55 probes, think 7070 tok, 13 s
+  [13/60] aime2024/I-7 t0: 62 probes, think 7941 tok, 15 s
+  [14/60] aime2024/I-8 t0: 189 probes, think 24272 tok, 63 s
+  [15/60] aime2024/I-9 t0: 63 probes, think 8150 tok, 15 s
+  [16/60] aime2024/II-1 t0: 42 probes, think 5381 tok, 9 s
+  [17/60] aime2024/II-10 t0: 40 probes, think 5198 tok, 9 s
+  [18/60] aime2024/II-11 t0: 166 probes, think 21359 tok, 46 s
+  [19/60] aime2024/II-12 t0: 105 probes, think 13557 tok, 25 s
+  [20/60] aime2024/II-13 t0: 70 probes, think 9080 tok, 18 s
+  [21/60] aime2024/II-14 t0: 191 probes, think 24529 tok, 57 s
+  [22/60] aime2024/II-15 t0: 183 probes, think 23456 tok, 49 s
+  [23/60] aime2024/II-2 t0: 72 probes, think 9268 tok, 18 s
+  [24/60] aime2024/II-3 t0: 76 probes, think 9769 tok, 17 s
+  [25/60] aime2024/II-4 t0: 36 probes, think 4684 tok, 7 s
+  [26/60] aime2024/II-5 t0: 238 probes, think 30564 tok, 79 s
+  [27/60] aime2024/II-6 t0: 33 probes, think 4348 tok, 8 s
+  [28/60] aime2024/II-7 t0: 111 probes, think 14311 tok, 33 s
+  [29/60] aime2024/II-8 t0: 218 probes, think 28029 tok, 68 s
+  [30/60] aime2024/II-9 t0: 62 probes, think 7952 tok, 12 s
+  [31/60] aime2025/I-1 t0: 39 probes, think 5061 tok, 8 s
+  [32/60] aime2025/I-10 t0: 205 probes, think 26261 tok, 66 s
+  [33/60] aime2025/I-11 t0: 255 probes, think 32768 tok, 85 s
+  [34/60] aime2025/I-12 t0: 158 probes, think 20271 tok, 47 s
+  [35/60] aime2025/I-13 t0: 255 probes, think 32768 tok, 102 s
+  [36/60] aime2025/I-14 t0: 255 probes, think 32768 tok, 90 s
+  [37/60] aime2025/I-15 t0: 187 probes, think 24008 tok, 56 s
+  [38/60] aime2025/I-2 t0: 97 probes, think 12481 tok, 25 s
+  [39/60] aime2025/I-3 t0: 56 probes, think 7292 tok, 13 s
+  [40/60] aime2025/I-4 t0: 69 probes, think 8848 tok, 17 s
+  [41/60] aime2025/I-5 t0: 141 probes, think 18145 tok, 47 s
+  [42/60] aime2025/I-6 t0: 34 probes, think 4429 tok, 8 s
+  [43/60] aime2025/I-7 t0: 146 probes, think 18710 tok, 41 s
+  [44/60] aime2025/I-8 t0: 137 probes, think 17603 tok, 33 s
+  [45/60] aime2025/I-9 t0: 121 probes, think 15499 tok, 32 s
+  [46/60] aime2025/II-1 t0: 43 probes, think 5532 tok, 10 s
+  [47/60] aime2025/II-10 t0: 116 probes, think 14894 tok, 32 s
+  [48/60] aime2025/II-11 t0: 128 probes, think 16405 tok, 31 s
+  [49/60] aime2025/II-12 t0: 93 probes, think 12020 tok, 24 s
+  [50/60] aime2025/II-13 t0: 255 probes, think 32768 tok, 83 s
+  [51/60] aime2025/II-14 t0: 132 probes, think 16959 tok, 36 s
+  [52/60] aime2025/II-15 t0: 142 probes, think 18190 tok, 43 s
+  [53/60] aime2025/II-2 t0: 37 probes, think 4759 tok, 8 s
+  [54/60] aime2025/II-3 t0: 140 probes, think 18037 tok, 34 s
+  [55/60] aime2025/II-4 t0: 54 probes, think 6997 tok, 13 s
+  [56/60] aime2025/II-5 t0: 163 probes, think 20899 tok, 47 s
+  [57/60] aime2025/II-6 t0: 83 probes, think 10656 tok, 22 s
+  [58/60] aime2025/II-7 t0: 68 probes, think 8780 tok, 18 s
+  [59/60] aime2025/II-8 t0: 255 probes, think 32768 tok, 84 s
+  [60/60] aime2025/II-9 t0: 102 probes, think 13167 tok, 26 s
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Probe_signals_fine128/20261204-153727_Probe_signals_fine128_gpu0_e9206c7b

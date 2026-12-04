@@ -160,13 +160,14 @@ def main():
            "Measured energy of each trace on the GPU it was generated on; probes priced at the trace's own J/token. "
            "Settings are the papers' defaults, not tuned, so there is no train/test split.", ""]
     for i in range(n):
-        out += [f"Probes `{Path(a.probes[i]).name}`" + (f", source `{srcs[i]}`" if srcs[i] else "")
+        every = json.loads((Path(a.probes[i]) / "run.json").read_text())["config"]["every"]
+        out += [f"Probes `{Path(a.probes[i]).name}` (every {every} thinking tokens)" + (f", source `{srcs[i]}`" if srcs[i] else "")
                 + (f", problems `{pfx[i]}*`" if pfx[i] else ""), ""]
         out += table(a.label[i], load(a.probes[i], srcs[i] if srcs[i] != "-" else None,
                                       pfx[i] if pfx[i] != "-" else None))
     out += ["Notes:",
-            "- Probes are every 1,024 thinking tokens. DEER checks at every \"Wait\" and Dynasor every 32-128 tokens, "
-            "so both can only stop on this coarser grid: they stop later than in the papers, and see fewer answers.",
+            "- Probe spacing is given per table (1,024, 256 or 128 thinking tokens). DEER checks at every \"Wait\" and "
+            "Dynasor every 32-128 tokens, so on a coarse grid both can only stop later than in the papers.",
             "- DEER confidence = geometric mean of the forced answer tokens' top-1 probabilities (DEER Eq. 4).",
             "- Dynasor: a probe answer that is unparsed, unclosed or contains \"wait\"/\"hmm\" counts as no answer.",
             "- 'Capped traces stopped': traces that originally ran to the token cap and the rule stopped early.",
