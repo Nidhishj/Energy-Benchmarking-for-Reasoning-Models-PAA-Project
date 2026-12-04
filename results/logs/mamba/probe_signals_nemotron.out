@@ -1,0 +1,19 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 152.98it/s]
+GPU: NVIDIA RTX 6000 Ada Generation; 15 traces; probe every 1024; probe = 12 tokens ['Ċ', '</', 'think', '>ĊĊ', 'The', 'Ġfinal', 'Ġanswer', 'Ġis', 'Ġ\\', 'box', 'ed', '{']
+Run dir: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Probe_signals_nemotron/20261204-130706_Probe_signals_nemotron_gpu1_79780bc7
+  [1/15] aime2025/I-1 t0: 3 probes, think 3177 tok, 7 s
+  [2/15] aime2025/I-2 t0: 13 probes, think 13734 tok, 24 s
+  [3/15] aime2025/I-3 t0: 10 probes, think 10662 tok, 14 s
+  [4/15] aime2025/I-4 t0: 15 probes, think 15517 tok, 30 s
+  [5/15] aime2025/I-5 t0: 31 probes, think 32768 tok, 121 s
+  [6/15] aime2025/I-6 t0: 2 probes, think 2634 tok, 1 s
+  [7/15] aime2025/I-7 t0: 9 probes, think 10152 tok, 13 s
+  [8/15] aime2025/I-8 t0: 3 probes, think 3188 tok, 2 s
+  [9/15] aime2025/I-9 t0: 31 probes, think 32768 tok, 117 s
+  [10/15] aime2025/I-10 t0: 17 probes, think 17968 tok, 39 s
+  [11/15] aime2025/I-11 t0: 31 probes, think 32768 tok, 119 s
+  [12/15] aime2025/I-12 t0: 31 probes, think 32768 tok, 117 s
+  [13/15] aime2025/I-13 t0: 31 probes, think 32222 tok, 122 s
+  [14/15] aime2025/I-14 t0: 31 probes, think 32768 tok, 117 s
+  [15/15] aime2025/I-15 t0: 31 probes, think 32768 tok, 116 s
+Run complete: /scratch/nidhish/Energy-Benchmarking-for-Reasoning-Models-PAA-Project/results/runs/Probe_signals_nemotron/20261204-130706_Probe_signals_nemotron_gpu1_79780bc7
