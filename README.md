@@ -2,7 +2,7 @@
 
 **Team 3, *Programming AI Accelerators*:** Aaditya Bhatia · Nidhish Jain · Virat Garg
 
-📝 **Project blog (results and plots):** _link to the blog repo_ · 📑 **Final slides:** [team02.pdf](https://iiithydresearch-my.sharepoint.com/personal/saket_vempaty_research_iiit_ac_in/Documents/Paa%20final%20eval%20slides/team02.pdf?CT=1796802088440&OR=ItemsView)
+📝 **Project blog (results and plots):** _link to the blog repo_ · 📑 **Final slides:** [PDF](https://drive.google.com/file/d/1jzry4bcr3srhvUit84Of9Ti691TVEo02/view?usp=sharing) · 📽️ **Presentation video:** [Google Drive](https://drive.google.com/file/d/1WsoDkpxt9VzLdfynOpnOAg0PkJe0U79D/view?usp=sharing)
 
 ## Problem statement
 
